@@ -1,10 +1,26 @@
 page((db, m) => {
-  m.innerHTML = '<form><input name="email" type="email" required placeholder="Email"><input name="password" type="password" required placeholder="Mật khẩu"><button>Đăng nhập</button><p class="bad" role="alert"></p></form><p>Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>';
-  m.querySelector('form').onsubmit = async e => {
+  // HTML nằm trong <template id="login-view"> của pages/login.html
+  m.replaceChildren($('#login-view').content.cloneNode(true));
+
+  // Video YouTube: tự chạy, tắt tiếng, lặp lại, không có nút điều khiển
+  m.querySelector('.yt').src = 'https://www.youtube.com/embed/w-RMbt2FZnU?autoplay=1&mute=1&loop=1&playlist=w-RMbt2FZnU&controls=0&disablekb=1&fs=0&playsinline=1';
+
+  const msg = m.querySelector('.bad');
+  setupSocial(db, m.querySelectorAll('[data-social]'), msg);
+  $('#eye').onclick = () => {
+    const show = $('#password').type === 'password';
+    $('#password').type = show ? 'text' : 'password';
+    $('#eye').textContent = show ? 'Ẩn' : 'Hiện';
+    $('#eye').setAttribute('aria-pressed', show);
+  };
+  m.querySelector('form').onsubmit = e => {
     e.preventDefault();
-    const { email, password } = Object.fromEntries(new FormData(e.target));
-    const u = db.users.find(x => x.active && x.email.toLowerCase() === email.trim().toLowerCase());
-    if (!u || !await checkPassword(u, password)) return m.querySelector('.bad').textContent = 'Sai thông tin hoặc tài khoản bị khóa.';
-    signIn(u);
+    const { email, password, keep } = Object.fromEntries(new FormData(e.target));
+    const u = db.users.find(x => x.email === email && x.password === password && x.active);
+    if (!u) return msg.textContent = 'Sai thông tin hoặc tài khoản bị khóa.';
+    localStorage.removeItem('me');
+    sessionStorage.removeItem('me');
+    (keep ? localStorage : sessionStorage).setItem('me', JSON.stringify({ id: u.id, name: u.name, role: u.role }));
+    location.href = { student: 'student-problem-list', teacher: 'teacher-grading', admin: 'admin-dashboard' }[u.role] + '.html';
   };
 });

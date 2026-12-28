@@ -1,5 +1,5 @@
 body.ide{max-width:none;margin:0;padding:0;height:100vh;display:flex;flex-direction:column;background:#1e1e1e;color:#d4d4d4}
-.ide nav{background:#333;padding:8px;border:0}.ide a{color:#9cdcfe}
+.ide header nav{max-width:none;padding:6px 12px}.ide aside a{color:#9cdcfe}
 .ide main{flex:1;display:flex;min-height:0}
 aside{width:230px;overflow:auto;background:#252526;padding:8px}
 aside a{display:block;padding:2px 14px;text-decoration:none}aside a.on{background:#37373d}
