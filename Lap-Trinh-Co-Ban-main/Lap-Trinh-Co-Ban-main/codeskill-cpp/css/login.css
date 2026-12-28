@@ -1,0 +1,45 @@
+body.auth{padding:0;background:#fff;color:#14233b}
+body.auth{min-height:100vh;display:flex;flex-direction:column}
+body.auth>main{display:grid;grid-template-columns:1fr 1fr;max-width:none;flex:1;width:100%;margin:0;padding:0}
+.auth *{box-sizing:border-box}
+
+.auth-left{display:flex;flex-direction:column;padding:32px 40px}
+.auth-box{width:100%;max-width:360px;margin:auto;padding:32px 0}
+.auth-box h1{margin:0 0 6px;font-size:32px;letter-spacing:-.5px}
+.sub{margin:0 0 24px;color:#55627a;font-size:15px}
+.auth-left footer{font-size:13px;color:#55627a}
+
+.auth input:not([type=checkbox]){width:100%;height:44px;margin:0;padding:0 14px;border:1px solid #cfd6e4;border-radius:10px;font-size:15px}
+.auth button{height:44px;margin:0;border:1px solid #dfe3ea;border-radius:10px;background:#fff;color:#14233b;font-weight:600;font-size:15px;cursor:pointer}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.or{display:flex;align-items:center;gap:12px;margin:20px 0;color:#55627a;font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#dfe3ea}
+.auth form label{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.row a,.signup a{color:#253a6b;font-size:14px;font-weight:600;text-decoration:none}
+.pass{position:relative}
+.auth .pass input{padding-right:64px}
+.auth .pass button{position:absolute;right:4px;top:4px;height:36px;padding:0 10px;border:0;font-size:13px;color:#55627a}
+.auth form label.keep{display:flex;align-items:center;gap:8px;margin:14px 0 18px;font-weight:400}
+.keep input{width:17px;height:17px;margin:0;accent-color:#253a6b}
+.auth button.submit{width:100%;height:48px;background:#253a6b;border-color:#253a6b;color:#fff}
+.auth button.submit:hover{background:#1b2c54}
+.bad{min-height:1.5em;margin:8px 0 0;font-size:14px}
+.signup{text-align:center;font-size:14px;color:#55627a}
+
+/* Ảnh nền: đặt file tại img/login-bg.jpg; chưa có ảnh thì hiện màu chuyển */
+.auth-art{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px;margin:8px 8px 8px 0;padding:24px 32px 40px;border-radius:18px;color:#fff;
+  background:linear-gradient(transparent 50%,rgba(8,15,35,.8)),url("../img/login-bg.jpg") center/cover,linear-gradient(160deg,#6c86bd,#253a6b 60%,#111c38)}
+.badge{align-self:flex-end;padding:8px 16px;border-radius:99px;background:#fff;color:#14233b;font-size:13px;font-weight:600}
+.auth-art p{max-width:440px;margin:0;font-size:24px;font-weight:700;line-height:1.35}
+
+@media(max-width:800px){
+  body.auth>main{grid-template-columns:1fr}
+  .auth-left{padding:16px 20px}
+  .auth-art{display:none}
+}
+
+/* Video YouTube trong khung ảnh */
+.auth-art{position:relative;isolation:isolate}
+.auth-art .yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.auth-art .yt{pointer-events:none}
