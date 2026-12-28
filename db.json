@@ -2,9 +2,9 @@
  "users": [
   {
    "id": 1,
-   "name": "Quản trị",
-   "email": "admin@example.com",
-   "password": "123456",
+   "name": "Quản trị 1",
+   "email": "hoangminhphat17092007@gmail.com",
+   "passwordHash": "dfdfe609accd0da2d22a2d41fd55b4e8:0d17627f32e40c3d34f184e4b809c44ec7c4a318ed8436a4866bf9ce4571df1d",
    "role": "admin",
    "active": true,
    "createdAt": "2026-12-26T00:00:00Z",
@@ -46,6 +46,26 @@
    "email": "sv3@example.com",
    "password": "123456",
    "role": "student",
+   "active": true,
+   "createdAt": "2026-12-26T00:00:00Z",
+   "updatedAt": "2026-12-26T00:00:00Z"
+  },
+  {
+   "id": 6,
+   "name": "Quản trị 2",
+   "email": "deptraiquann@gmail.com",
+   "passwordHash": "bb631f71ce85497e98f4ea6184b97ab6:919f20e63715b8da6283675f3da4eb00a14a9ad84c27133156227a37d0943d3d",
+   "role": "admin",
+   "active": true,
+   "createdAt": "2026-12-26T00:00:00Z",
+   "updatedAt": "2026-12-26T00:00:00Z"
+  },
+  {
+   "id": 7,
+   "name": "Quản trị 3",
+   "email": "soicongtu81@gmail.com",
+   "passwordHash": "ebd3a2cfda11fd87dee5ed14df48ebe1:31bbe7ef12f78020ee365e9334617a8b03dad6739aeb2d5a037938384c5fd5f1",
+   "role": "admin",
    "active": true,
    "createdAt": "2026-12-26T00:00:00Z",
    "updatedAt": "2026-12-26T00:00:00Z"
@@ -1061,5 +1081,5 @@
    "updatedAt": "2026-12-26T00:00:00Z"
   }
  ],
- "version": 2
+ "version": 3
 }

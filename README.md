@@ -6,7 +6,7 @@ Web hỗ trợ dạy và học Lập trình cơ bản (C++), bài tập lớn CS
 - Online: GitHub Pages (Settings → Pages → Deploy from a branch → main, /root).
 
 ## Tài khoản demo (mật khẩu 123456)
-`sv1@example.com`, `gv@example.com`, `admin@example.com`
+`sv1@example.com`, `gv@example.com`. Tài khoản quản trị do nhóm giữ riêng
 
 ## Lưu ý
 - Chạy mã C++ qua API công khai Wandbox (cần mạng, mã được gửi lên bên thứ ba).
