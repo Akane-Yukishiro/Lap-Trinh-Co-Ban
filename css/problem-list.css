@@ -1,0 +1,38 @@
+body.problems{padding:0;background:#f3f7ff;color:#14233b}
+body.problems>main{max-width:none;margin:0;padding:0 0 48px}
+.problems *{box-sizing:border-box}
+
+.hero{padding:48px 16px;text-align:center;background:linear-gradient(#dbe8ff,#f3f7ff)}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}
+.hero p{margin:0 0 20px;color:#46557a}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.filters input,.filters select{margin:0;padding:10px 14px;border:1px solid #b8ccf0;border-radius:8px;background:#fff;color:#14233b;font:inherit}
+.filters input{width:min(360px,100%)}
+
+.vscode,#list{max-width:1100px;margin:24px auto 0;padding-inline:16px}
+.vscode{text-align:center}
+.vscode h2{margin:0 0 4px;font-size:22px}
+.vscode p{margin:0 0 14px;color:#46557a}
+.vscode iframe{display:block;width:100%;max-width:760px;aspect-ratio:16/9;margin:0 auto;border:1px solid #b8ccf0;border-radius:12px;background:#000}
+.vscode button{margin:10px 0 0;border:0;background:none;color:#1d4ed8;text-decoration:underline;cursor:pointer}
+.vscode.done :is(h2,p,iframe){display:none}
+#list h2{margin:36px 0 16px;text-align:center;font-size:20px;text-transform:uppercase}
+#list h2::after{content:"";display:block;width:48px;height:2px;margin:8px auto 0;background:#2563eb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),260px));justify-content:center;gap:16px}
+.item{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid #d3e0f7;border-radius:12px;background:#fff;color:#14233b;text-decoration:none;transition:transform .15s,border-color .15s}
+.item:hover,.item:focus-visible{transform:translateY(-3px);border-color:#2563eb}
+.thumb{color:#fff;position:relative;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;padding:16px;border-radius:8px;text-align:center;font-size:22px;font-weight:800}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border:1px solid #d3e0f7;border-radius:8px}
+.t0{background:linear-gradient(135deg,#6d28d9,#2563eb)}
+.t1{background:linear-gradient(135deg,#0f766e,#22c55e)}
+.t2{background:linear-gradient(135deg,#9f1239,#f97316)}
+.t3{background:linear-gradient(135deg,#1e3a8a,#06b6d4)}
+.level{color:#1d4ed8;font-weight:700;font-size:14px}
+.item small{color:#55627a}
+
+/* Các phần xếp cạnh nhau, trải hết chiều ngang */
+#list{max-width:none;padding-inline:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:32px 24px}
+#list>p{grid-column:1/-1;text-align:center}
+#list h2{margin-top:0}
+#list .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:480px){#list{padding-inline:12px}#list .grid{grid-template-columns:minmax(0,1fr)}}

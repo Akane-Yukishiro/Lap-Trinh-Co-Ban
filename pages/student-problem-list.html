@@ -1,10 +1,30 @@
 <!doctype html>
 <html lang="vi">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Danh sách bài tập | CodeSkill C++</title><link rel="stylesheet" href="../css/style.css"></head>
-<body>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Danh sách bài tập | CodeSkill C++</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/problem-list.css"></head>
+<body class="problems">
 <header><nav></nav></header>
-<h1>Danh sách bài tập</h1>
 <main></main>
+
+<template id="list-view">
+  <section class="hero">
+    <h1>Luyện lập trình C++ qua từng bài tập</h1>
+    <p>Chọn một bài, viết code và kiểm tra kết quả với các bộ test.</p>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Tìm kiếm bài tập…" aria-label="Tìm kiếm bài tập">
+      <select id="level" aria-label="Độ khó"><option value="">Mọi độ khó</option><option>Dễ</option><option>Trung bình</option></select>
+    </div>
+  </section>
+
+  <section class="vscode">
+    <h2>Chưa cài Visual Studio Code?</h2>
+    <p>Xem video bên dưới. Để chạy được C++, máy còn cần trình biên dịch g++ (ví dụ MSYS2).</p>
+    <iframe src="https://www.youtube.com/embed/Gwix4rtQpdk?start=10&amp;playsinline=1" title="Video hướng dẫn cài Visual Studio Code" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <button type="button" id="installed"></button>
+  </section>
+
+  <div id="list"></div>
+</template>
+
 <script src="../js/app.js"></script>
 <script src="../js/modules/student-problem-list.js"></script>
 </body>
