@@ -4,3 +4,15 @@ a{color:#1d4ed8}.card{display:block;background:#fff;border:1px solid #d8deea;bor
 .card.ok{border-left:6px solid #15803d}.card.bad{border-left:6px solid #b91c1c}p.bad{color:#b91c1c}
 input,select,button,textarea{font:inherit;padding:8px;margin:4px 4px 4px 0}
 textarea{width:100%;box-sizing:border-box;font-family:Consolas,monospace}pre{overflow-x:auto}
+/* Ô mật khẩu có icon mắt */
+.pw{display:inline-block;position:relative}
+.pw input{padding-right:40px}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;margin:0;padding:4px;border:0;background:none;touch-action:none;user-select:none}
+/* Trang đề bài mẫu */
+.split{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px;align-items:start}
+.list{display:flex;flex-direction:column;gap:2px}
+.list a{padding:6px 10px;border-left:3px solid transparent;text-decoration:none}
+.list a[aria-current]{border-left-color:#1d4ed8;background:#e8eefc}
+.io{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.io pre{margin:4px 0 12px;padding:10px;background:#14233b;color:#e6edf7;border-radius:6px}
+@media(max-width:600px){.split{grid-template-columns:1fr}}
