@@ -48,6 +48,7 @@ page((db, m) => {
       db.submissions.push({ id, problemId: p.id, userId: me().id, code: editor.getValue(), score, status: 'Chờ chấm', ...stamp });
       results.forEach((r, i) => db.submissionResults.push({ id: id + i, submissionId: id, ...r, ...stamp }));
       save(db);
+      Ach.code({ score, problemId: p.id });
       location.href = 'student-test-result.html?id=' + id;
     });
   });
