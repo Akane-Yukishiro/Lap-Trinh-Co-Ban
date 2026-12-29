@@ -1,10 +1,13 @@
-// Cấu hình lấy ở Firebase console → Project settings → Your apps → Web
 const firebaseConfig = {
-  apiKey: 'DAN_VAO_DAY',
-  authDomain: 'DAN_VAO_DAY',
-  projectId: 'DAN_VAO_DAY',
-  appId: 'DAN_VAO_DAY'
+  apiKey: "AIzaSyDL07mOAUEgcni9CiV9mrUAYp5PezB3aok",
+  authDomain: "mon3trcode.firebaseapp.com",
+  projectId: "mon3trcode",
+  storageBucket: "mon3trcode.firebasestorage.app",
+  messagingSenderId: "100925065117",
+  appId: "1:100925065117:web:d2eb6710f44d426c8c5174",
+  measurementId: "G-6RE47SP3VE"
 };
+
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
