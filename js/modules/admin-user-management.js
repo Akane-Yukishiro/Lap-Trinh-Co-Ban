@@ -1,5 +1,5 @@
 // ========== JS: Quản lý người dùng ==========
-page((db, m) => {
+adminViews['admin-user-management'] = (db, m) => {
   const roles = { admin: 'Quản trị', teacher: 'Giáo viên', student: 'Sinh viên' };
 
   // Mỗi tài khoản một dòng, có công tắc khoá / mở (không tự khoá chính mình)
@@ -24,4 +24,4 @@ page((db, m) => {
       save(db);
     };
   });
-});
+};

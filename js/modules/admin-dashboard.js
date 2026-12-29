@@ -1,5 +1,5 @@
 // ========== JS: Bảng điều khiển quản trị ==========
-page((db, m) => {
+adminViews['admin-dashboard'] = (db, m) => {
   const go = '<span>›</span>';
   adminShell(
     m,
@@ -18,4 +18,4 @@ page((db, m) => {
           row('Bài nộp', `${db.submissions.length} bài nộp`),
       ),
   );
-});
+};

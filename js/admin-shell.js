@@ -1,5 +1,8 @@
 // ========== JS: Khung chung của các trang quản trị ==========
 
+// Nơi các module đăng ký hàm vẽ của từng mục
+const adminViews = {};
+
 // Một dòng cài đặt: tiêu đề, mô tả, phần bên phải; có href thì thành liên kết
 const row = (title, sub, right = '', href = '') => {
   const tag = href ? 'a' : 'div';
@@ -14,7 +17,8 @@ const panel = (title, sub, rows) =>
 
 // Vẽ thanh bên + vùng nội dung
 function adminShell(m, title, content) {
-  const u = me();
+  // Phiên đăng nhập không lưu email nên lấy từ dữ liệu người dùng
+  const u = JSON.parse(localStorage.getItem('db')).users.find((x) => x.id === me().id);
   const here = location.pathname.split('/').pop();
   const links = [
     ['admin-dashboard', '🏠', 'Trang chính'],
@@ -51,4 +55,27 @@ function adminShell(m, title, content) {
       el.hidden = !el.textContent.toLowerCase().includes(key);
     });
   };
+}
+
+// Chuyển mục tại chỗ: chỉ vẽ lại nội dung, không tải lại trang nên không bị chớp
+function startAdmin() {
+  page((db, m) => {
+    const show = () => {
+      const name = location.pathname.split('/').pop().replace('.html', '');
+      adminViews[name](db, m);
+      document.title = `${$('.content-admin h2').textContent} | CodeSkill C++`;
+      window.scrollTo(0, 0);
+    };
+
+    // Bắt cú bấm vào liên kết admin (vẫn cho Ctrl+bấm mở tab mới)
+    m.onclick = (e) => {
+      const a = e.target.closest('a[href^="admin-"]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      history.pushState(null, '', a.getAttribute('href'));
+      show();
+    };
+    window.onpopstate = show; // nút Quay lại / Tiến của trình duyệt
+    show();
+  });
 }

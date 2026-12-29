@@ -1,10 +1,10 @@
-/* ========== CSS: Giao diện quản trị kiểu Windows 11 Settings ========== */
+/* ========== CSS: Giao diện quản trị kiểu Settings, tông xanh - đen - trắng ========== */
 
 /* Nền chung */
 body.admin {
   margin: 0;
   padding: 0;
-  background: #202020;
+  background: #05080f;
   color: #fff;
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
@@ -28,7 +28,7 @@ body.admin > main {
   align-items: center;
   padding: 10px 14px;
   margin-bottom: 24px;
-  background: #2b2b2b;
+  background: #0f1b33;
   border-radius: 6px;
   overflow-wrap: anywhere;
 }
@@ -62,10 +62,10 @@ body.admin > main {
 .side a:hover,
 .side button:hover,
 .side a[aria-current] {
-  background: #2d2d2d;
+  background: #172a50;
 }
 .side a[aria-current] {
-  border-left-color: #4cc2ff;
+  border-left-color: #3b82f6;
 }
 
 /* Ô tìm kiếm và tiêu đề */
@@ -77,10 +77,10 @@ body.admin > main {
   box-sizing: border-box;
   margin: 0;
   padding: 9px 20px;
-  border: 1px solid #383838;
-  border-bottom: 2px solid #4cc2ff;
+  border: 1px solid #24365c;
+  border-bottom: 2px solid #3b82f6;
   border-radius: 20px;
-  background: #2b2b2b;
+  background: #0f1b33;
   color: #fff;
 }
 .content-admin h2 {
@@ -91,7 +91,7 @@ body.admin > main {
 /* Thẻ và từng dòng cài đặt */
 .panel {
   margin-bottom: 12px;
-  background: #2b2b2b;
+  background: #0f1b33;
   border-radius: 8px;
   overflow: hidden;
 }
@@ -102,7 +102,7 @@ body.admin > main {
 .panel > p {
   margin: 0;
   padding: 0 28px 24px;
-  color: #c5c5c5;
+  color: #c7d6f5;
 }
 .item {
   display: flex;
@@ -110,7 +110,7 @@ body.admin > main {
   gap: 20px;
   min-height: 54px;
   padding: 14px 28px;
-  border-top: 1px solid #202020;
+  border-top: 1px solid #05080f;
   color: #fff;
   text-decoration: none;
 }
@@ -123,10 +123,10 @@ body.admin > main {
 }
 .item small {
   display: block;
-  color: #c5c5c5;
+  color: #c7d6f5;
 }
 a.item:hover {
-  background: #333;
+  background: #172a50;
 }
 
 /* Công tắc bật/tắt */
@@ -142,8 +142,8 @@ a.item:hover {
   cursor: pointer;
 }
 .item input[type='checkbox']:checked {
-  border-color: #4cc2ff;
-  background: radial-gradient(circle at 34px 50%, #000 7px, #4cc2ff 8px);
+  border-color: #3b82f6;
+  background: radial-gradient(circle at 34px 50%, #000 7px, #3b82f6 8px);
 }
 .item input:disabled {
   opacity: 0.5;
@@ -155,4 +155,16 @@ a.item:hover {
   body.admin > main {
     grid-template-columns: 1fr;
   }
+}
+
+/* ===== CHỐNG CHỚP KHI CHUYỂN MỤC ===== */
+/* Nền tối ngay từ đầu, giữ chỗ thanh cuộn để trang không bị giật ngang */
+html {
+  background: #05080f;
+  color-scheme: dark;
+  scrollbar-gutter: stable;
+}
+/* Ẩn nội dung tạm cho đến khi JS vẽ xong (vẫn hiện thông báo lỗi) */
+body.admin > main:not(:has(.side, .bad)) {
+  visibility: hidden;
 }

@@ -1,44 +1,117 @@
+// ========== JS: Lõi chung ==========
 // Mô phỏng: đăng nhập và phân quyền ở frontend KHÔNG bảo mật thật.
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const me = () => JSON.parse(localStorage.getItem('me'));
-const fb = import('./firebase.js');
-const save = async db => (await fb).save(db);
+// ===== TIỆN ÍCH: $ chọn phần tử, esc chống chèn HTML, me lấy người đang đăng nhập, save lưu dữ liệu =====
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const me = () => JSON.parse(sessionStorage.getItem('me') || localStorage.getItem('me'));
+const save = (db) => localStorage.setItem('db', JSON.stringify(db));
+// ===== DỮ LIỆU: đọc từ LocalStorage, lần đầu (hoặc bản cũ) thì nạp db.json =====
 async function getDB() {
-  const res = await fetch('../db.json');
-  if (!res.ok) throw new Error('Không tải được db.json');
-  return (await fb).load(await res.json());
+  let db = JSON.parse(localStorage.getItem('db'));
+  if (db?.version !== 3) {
+    const res = await fetch('../db.json');
+    if (!res.ok) throw new Error('Không tải được db.json');
+    const seed = await res.json();
+    if (db?.version === 2) {
+      // Giữ dữ liệu đang có (tài khoản, bài nộp), chỉ bổ sung bộ test mới
+      const have = new Set(db.testCases.map((t) => t.id));
+      db.testCases.push(...seed.testCases.filter((t) => !have.has(t.id)));
+      db.version = seed.version;
+    } else db = seed;
+    save(db);
+  }
+  return db;
 }
-const MENU = {"guest": [["visitor-problem-overview", "Tổng quan bài tập"], ["visitor-problem-statements", "Đề bài mẫu"], ["visitor-topic-feedback", "Góp ý chủ đề"], ["login", "Đăng nhập"], ["register", "Đăng ký"]], "student": [["student-code-editor", "Sandbox"], ["profile", "Đổi ngôn ngữ"], ["student-problem-list", "Danh sách bài tập"], ["student-test-result", "Kết quả test"], ["student-dashboard", "Bảng điều khiển SV"], ["student-code-explain", "Giải thích code"], ["student-program-quiz", "Trắc nghiệm"], ["chat", "Trò chuyện"]], "teacher": [["teacher-dashboard", "Bảng điều khiển GV"], ["teacher-problem-manage", "Quản lý bài tập"], ["teacher-test-case-build", "Cấu hình bộ test"], ["teacher-grading", "Chấm bài"], ["teacher-analysis", "Phân tích năng lực"], ["teacher-classes", "Quản lý lớp"], ["chat", "Trò chuyện"]], "admin": [["admin-dashboard", "Bảng điều khiển QT"], ["admin-user-management", "Quản lý người dùng"], ["admin-problem-config", "Cấu hình hệ thống"]]};
-const HOME = { student: 'student-problem-list', teacher: 'teacher-grading', admin: 'admin-dashboard' };
-function signIn(u) {
-  localStorage.setItem('me', JSON.stringify({ id: u.id, name: u.name, role: u.role }));
-  location.href = u.role === 'student' && !u.language ? 'profile.html' : HOME[u.role] + '.html';
-}
-// Rê chuột (hoặc giữ ngón tay, giữ phím Enter) vào icon mắt để xem mật khẩu
-const EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-function addEyes(root) {
-  root.querySelectorAll('input[type=password]').forEach(input => {
-    const box = document.createElement('span');
-    box.className = 'pw';
-    box.innerHTML = `<button type="button" class="eye" aria-label="Giữ Enter để xem mật khẩu">${EYE}</button>`;
-    input.replaceWith(box);
-    box.prepend(input);
-    const eye = box.querySelector('button');
-    const show = on => input.type = on ? 'text' : 'password';
-    eye.onpointerenter = () => show(true);
-    eye.onpointerleave = eye.onblur = eye.onkeyup = () => show(false);
-    eye.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') show(true); };
-  });
-}
+// ===== MENU: danh sách [tên trang, nhãn] theo từng vai trò =====
+const MENU = {
+  guest: [
+    ['visitor-problem-overview', 'Tổng quan bài tập'],
+    ['visitor-problem-statements', 'Đề bài mẫu'],
+    ['visitor-topic-feedback', 'Góp ý chủ đề'],
+    ['login', 'Đăng nhập'],
+  ],
+  student: [
+    ['student-code-editor', 'Sandbox'],
+    ['student-problem-list', 'Danh sách bài tập'],
+    ['student-test-result', 'Kết quả test'],
+    ['student-dashboard', 'Bảng điều khiển SV'],
+    ['student-code-explain', 'Giải thích code'],
+    ['student-program-quiz', 'Trắc nghiệm'],
+    ['chat', 'Trò chuyện'],
+  ],
+  teacher: [
+    ['teacher-dashboard', 'Bảng điều khiển GV'],
+    ['teacher-problem-manage', 'Quản lý bài tập'],
+    ['teacher-test-case-build', 'Cấu hình bộ test'],
+    ['teacher-grading', 'Chấm bài'],
+    ['teacher-analysis', 'Phân tích năng lực'],
+    ['teacher-classes', 'Quản lý lớp'],
+    ['chat', 'Trò chuyện'],
+  ],
+  admin: [
+    ['admin-dashboard', 'Bảng điều khiển QT'],
+    ['admin-user-management', 'Quản lý người dùng'],
+    ['admin-problem-config', 'Cấu hình hệ thống'],
+  ],
+};
+// ===== KHUNG TRANG: kiểm tra quyền, vẽ header/menu, rồi gọi phần riêng của trang =====
 async function page(render) {
-  const u = me(), role = u ? u.role : 'guest';
+  const u = me(),
+    role = u ? u.role : 'guest';
   const need = location.pathname.split('/').pop().split('-')[0];
-  if (['student', 'teacher', 'admin'].includes(need) && need !== role) return location.replace('403.html');
-  $('nav').innerHTML = MENU[role].map(([f, n]) => `<a href="${f}.html">${n}</a>`).join('') + (u ? '<button id="out">Đăng xuất</button>' : '');
-  if (u) $('#out').onclick = async () => { await (await fb).logout(); localStorage.removeItem('me'); location.href = 'login.html'; };
+  if (['student', 'teacher', 'admin'].includes(need) && need !== role)
+    return location.replace('403.html');
+  const here = location.pathname.split('/').pop();
+  document.body.classList.add('role-' + role);
+  const icons = {
+    'student-code-editor': '💻',
+    'student-problem-list': '📚',
+    'student-test-result': '✅',
+    'student-dashboard': '🏠',
+    'student-code-explain': '💡',
+    'student-program-quiz': '⚔️',
+    'teacher-dashboard': '🏠',
+    'teacher-problem-manage': '📚',
+    'teacher-test-case-build': '🧪',
+    'teacher-grading': '📝',
+    'teacher-analysis': '📈',
+    'teacher-classes': '🏫',
+    chat: '💬',
+  };
+  const links = MENU[role]
+    .map(
+      ([f, n]) =>
+        /* HTML */ `<a
+          class="btn${f === 'login' ? ' btn-primary' : ''}"
+          href="${f}.html"
+          ${here === f + '.html' ? ' aria-current="page"' : ''}
+          >${icons[f] ? icons[f] + ' ' : ''}${n}</a
+        >`,
+    )
+    .join('');
+  $('nav').innerHTML = /* HTML */ `<a class="brand" href="index.html"
+      ><span class="brand-logo">C</span>CodeSkill C++</a
+    >
+    <div class="menu">
+      ${links}${u ? '<button class="btn" id="out">Đăng xuất</button>' : ''}
+    </div>`;
+  if (u)
+    $('#out').onclick = () => {
+      localStorage.removeItem('me');
+      sessionStorage.removeItem('me');
+      location.href = 'login.html';
+    };
+  if (role === 'student') {
+    const sc = document.createElement('script');
+    sc.src = '../js/streak.js';
+    sc.onload = () => Streak(u.id);
+    document.body.appendChild(sc);
+  }
   const main = $('main');
   main.textContent = 'Đang tải…';
-  try { await render(await getDB(), main); addEyes(main); }
-  catch (e) { main.innerHTML = `<p class="bad">Lỗi: ${esc(e.message)}</p>`; }
+  try {
+    await render(await getDB(), main);
+  } catch (e) {
+    main.innerHTML = /* HTML */ `<p class="bad">Lỗi: ${esc(e.message)}</p>`;
+  }
 }
