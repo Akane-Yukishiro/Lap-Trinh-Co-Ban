@@ -2,50 +2,27 @@
  "users": [
   {
    "id": 1,
-   "name": "Quản trị",
-   "email": "admin@example.com",
-   "password": "123456",
+   "name": "Quản trị 1",
+   "email": "hoangminhphat17092007@gmail.com",
    "role": "admin",
    "active": true,
    "createdAt": "2026-12-26T00:00:00Z",
    "updatedAt": "2026-12-26T00:00:00Z"
   },
   {
-   "id": 2,
-   "name": "Giảng viên A",
-   "email": "gv@example.com",
-   "password": "123456",
-   "role": "teacher",
+   "id": 6,
+   "name": "Quản trị 2",
+   "email": "deptraiquann@gmail.com",
+   "role": "admin",
    "active": true,
    "createdAt": "2026-12-26T00:00:00Z",
    "updatedAt": "2026-12-26T00:00:00Z"
   },
   {
-   "id": 3,
-   "name": "Sinh viên 1",
-   "email": "sv1@example.com",
-   "password": "123456",
-   "role": "student",
-   "active": true,
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  },
-  {
-   "id": 4,
-   "name": "Sinh viên 2",
-   "email": "sv2@example.com",
-   "password": "123456",
-   "role": "student",
-   "active": true,
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  },
-  {
-   "id": 5,
-   "name": "Sinh viên 3",
-   "email": "sv3@example.com",
-   "password": "123456",
-   "role": "student",
+   "id": 7,
+   "name": "Quản trị 3",
+   "email": "soicongtu81@gmail.com",
+   "role": "admin",
    "active": true,
    "createdAt": "2026-12-26T00:00:00Z",
    "updatedAt": "2026-12-26T00:00:00Z"
@@ -821,114 +798,8 @@
    "updatedAt": "2026-12-26T00:00:00Z"
   }
  ],
- "submissions": [
-  {
-   "id": 1,
-   "problemId": 1,
-   "userId": 3,
-   "code": "// bài mẫu",
-   "score": 10,
-   "status": "Đã chấm",
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  },
-  {
-   "id": 2,
-   "problemId": 2,
-   "userId": 3,
-   "code": "// bài mẫu",
-   "score": 5,
-   "status": "Chờ chấm",
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  },
-  {
-   "id": 3,
-   "problemId": 2,
-   "userId": 4,
-   "code": "// bài mẫu",
-   "score": 10,
-   "status": "Đã chấm",
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  },
-  {
-   "id": 4,
-   "problemId": 3,
-   "userId": 4,
-   "code": "// bài mẫu",
-   "score": 0,
-   "status": "Bị từ chối",
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  },
-  {
-   "id": 5,
-   "problemId": 4,
-   "userId": 5,
-   "code": "// bài mẫu",
-   "score": 10,
-   "status": "Chờ chấm",
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  }
- ],
- "submissionResults": [
-  {
-   "id": 1,
-   "submissionId": 1,
-   "testCaseId": 1,
-   "actual": "Hello World",
-   "pass": true,
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  },
-  {
-   "id": 2,
-   "submissionId": 2,
-   "testCaseId": 3,
-   "actual": "5",
-   "pass": true,
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  },
-  {
-   "id": 3,
-   "submissionId": 2,
-   "testCaseId": 4,
-   "actual": "-2",
-   "pass": false,
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  },
-  {
-   "id": 4,
-   "submissionId": 3,
-   "testCaseId": 3,
-   "actual": "5",
-   "pass": true,
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  },
-  {
-   "id": 5,
-   "submissionId": 4,
-   "testCaseId": 5,
-   "actual": "LE",
-   "pass": false,
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  },
-  {
-   "id": 6,
-   "submissionId": 5,
-   "testCaseId": 6,
-   "actual": "55",
-   "pass": true,
-   "createdAt": "2026-12-26T00:00:00Z",
-   "updatedAt": "2026-12-26T00:00:00Z"
-  }
- ],
+ "submissions": [],
+ "submissionResults": [],
  "quizQuestions": [
   {
    "id": 1,
@@ -1061,5 +932,5 @@
    "updatedAt": "2026-12-26T00:00:00Z"
   }
  ],
- "version": 2
+ "version": 3
 }
