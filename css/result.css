@@ -1,0 +1,82 @@
+/* ========== CSS: Kết quả test ========== */
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d8deea;
+  border-top: 6px solid var(--c);
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+.score.ok {
+  --c: #15803d;
+}
+.score.mid {
+  --c: #b45309;
+}
+.score.bad {
+  --c: #b91c1c;
+}
+.score > b {
+  font-size: 64px;
+  line-height: 1;
+  color: var(--c);
+}
+.score > b small {
+  font-size: 22px;
+  color: #64748b;
+}
+.score h2,
+.score p {
+  margin: 2px 0;
+}
+.score > div {
+  flex: 1;
+  min-width: 200px;
+}
+.score progress {
+  width: 100%;
+  accent-color: var(--c);
+}
+.card dl {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 8px 0 0;
+}
+.card dt {
+  color: #64748b;
+}
+.card dd {
+  margin: 0;
+}
+.card pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f1f4f9;
+  padding: 2px 8px;
+}
+.history {
+  list-style: none;
+  padding: 0;
+}
+.history a {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  padding: 8px;
+  border-bottom: 1px solid #d8deea;
+  text-decoration: none;
+  color: inherit;
+}
+.history a[aria-current] {
+  background: #e8edfb;
+}
+@media (max-width: 500px) {
+  .card dl {
+    grid-template-columns: 1fr;
+  }
+}
