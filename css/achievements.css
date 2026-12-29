@@ -1,7 +1,137 @@
-.mc-toast{position:fixed;top:16px;right:16px;z-index:999;display:flex;gap:14px;align-items:center;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:12px 14px;background:#212121;color:#fff;font-family:Consolas,"Courier New",monospace;border:3px solid #000;box-shadow:inset 0 0 0 3px #6b6b6b;animation:mc-slide 4.2s ease both;image-rendering:pixelated}
-.mc-toast b,.mc-toast strong,.mc-toast small{display:block;line-height:1.35}
-.mc-toast b{color:#ffff55;font-size:13px}.mc-toast strong{font-size:16px}.mc-toast small{color:#bbb;font-size:11px}
-.mc-icon{flex:none;width:48px;height:48px;display:grid;place-items:center;font-size:28px;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737;animation:mc-bounce .5s .45s steps(5) 2}
-@keyframes mc-slide{0%{transform:translateX(120%)}10%,90%{transform:none}100%{transform:translateX(120%)}}
-@keyframes mc-bounce{50%{transform:scale(1.25) rotate(-8deg)}}
-@media(prefers-reduced-motion:reduce){.mc-toast,.mc-icon{animation:none}}
+/* ========== CSS: Thành tích ========== */
+.mc-toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 999;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  width: min(340px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 12px 14px;
+  background: #212121;
+  color: #fff;
+  font-family: Consolas, 'Courier New', monospace;
+  border: 3px solid #000;
+  box-shadow: inset 0 0 0 3px #6b6b6b;
+  animation: mc-slide 4.2s ease both;
+  image-rendering: pixelated;
+}
+.mc-toast b,
+.mc-toast strong,
+.mc-toast small {
+  display: block;
+  line-height: 1.35;
+}
+.mc-toast b {
+  color: #ffff55;
+  font-size: 13px;
+}
+.mc-toast strong {
+  font-size: 16px;
+}
+.mc-toast small {
+  color: #bbb;
+  font-size: 11px;
+}
+.mc-icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: #8b8b8b;
+  border: 3px solid;
+  border-color: #373737 #fff #fff #373737;
+  animation: mc-bounce 0.5s 0.45s steps(5) 2;
+}
+@keyframes mc-slide {
+  0% {
+    transform: translateX(120%);
+  }
+  10%,
+  90% {
+    transform: none;
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes mc-bounce {
+  50% {
+    transform: scale(1.25) rotate(-8deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-toast,
+  .mc-icon {
+    animation: none;
+  }
+}
+
+.wow {
+  border: 4px solid #000;
+  box-shadow:
+    inset 0 0 0 4px #6b6b6b,
+    0 0 60px #ffd700;
+  background: #212121;
+  color: #fff;
+  text-align: center;
+  padding: 32px 24px;
+  width: min(460px, calc(100vw - 32px));
+  box-sizing: border-box;
+  font-family: Consolas, 'Courier New', monospace;
+  overflow: hidden;
+}
+.wow::backdrop {
+  background: #000c;
+}
+.wow h2 {
+  margin: 0;
+  font-size: clamp(36px, 11vw, 64px);
+  color: #ffff55;
+  text-shadow: 4px 4px #3f3f15;
+  animation: wow-pop 0.6s cubic-bezier(0.2, 2, 0.4, 1) both;
+}
+.wow-icon {
+  font-size: 72px;
+  margin: 0;
+}
+.wow button {
+  position: relative;
+  font: inherit;
+  padding: 10px 28px;
+  background: #8b8b8b;
+  color: #fff;
+  border: 3px solid;
+  border-color: #fff #373737 #373737 #fff;
+  cursor: pointer;
+}
+.confetti i {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 12px;
+  pointer-events: none;
+  animation: wow-fall 2.8s linear infinite both;
+}
+@keyframes wow-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes wow-fall {
+  to {
+    transform: translateY(460px) rotate(720deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wow h2 {
+    animation: none;
+  }
+  .confetti {
+    display: none;
+  }
+}

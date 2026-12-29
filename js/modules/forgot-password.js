@@ -1,18 +1,26 @@
+// ========== JS: Quên mật khẩu ==========
 // MÔ PHỎNG: mã hiện trên màn hình, chưa gửi email thật
 page((db, m) => {
   m.replaceChildren($('#forgot-view').content.cloneNode(true));
-  const send = m.querySelector('#send'), reset = m.querySelector('#reset'), msg = m.querySelector('.bad');
+  const send = m.querySelector('#send'),
+    reset = m.querySelector('#reset'),
+    msg = m.querySelector('.bad');
   let request;
 
-  send.onsubmit = e => {
+  send.onsubmit = (e) => {
     e.preventDefault();
     const value = send.contact.value.trim();
-    const u = db.users.find(x => x.active && x.email.toLowerCase() === value.toLowerCase());
+    const u = db.users.find(
+      (x) => x.active && x.email.toLowerCase() === value.toLowerCase(),
+    );
     if (!u) {
       reset.hidden = true;
-      return msg.textContent = 'Không tìm thấy tài khoản với thông tin này.';
+      return (msg.textContent = 'Không tìm thấy tài khoản với thông tin này.');
     }
-    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(
+      6,
+      '0',
+    );
     request = { id: u.id, code, expires: Date.now() + 5 * 60000, tries: 5 };
     reset.reset();
     reset.hidden = false;
@@ -20,14 +28,17 @@ page((db, m) => {
     msg.textContent = '';
   };
 
-  reset.onsubmit = e => {
+  reset.onsubmit = (e) => {
     e.preventDefault();
     const { code, password, again } = Object.fromEntries(new FormData(reset));
-    if (!request || Date.now() > request.expires || request.tries < 1) return msg.textContent = 'Mã đã hết hiệu lực, hãy gửi lại.';
-    if (code !== request.code) return msg.textContent = `Sai mã. Còn ${--request.tries} lần thử.`;
-    if (!/^(?=.*\p{L})(?=.*\d)(?=.*[^\p{L}\d]).{8,}$/u.test(password)) return msg.textContent = 'Mật khẩu chưa đủ mạnh.';
-    if (password !== again) return msg.textContent = 'Hai mật khẩu không khớp.';
-    const u = db.users.find(x => x.id === request.id);
+    if (!request || Date.now() > request.expires || request.tries < 1)
+      return (msg.textContent = 'Mã đã hết hiệu lực, hãy gửi lại.');
+    if (code !== request.code)
+      return (msg.textContent = `Sai mã. Còn ${--request.tries} lần thử.`);
+    if (!/^(?=.*\p{L})(?=.*\d)(?=.*[^\p{L}\d]).{8,}$/u.test(password))
+      return (msg.textContent = 'Mật khẩu chưa đủ mạnh.');
+    if (password !== again) return (msg.textContent = 'Hai mật khẩu không khớp.');
+    const u = db.users.find((x) => x.id === request.id);
     u.password = password;
     u.updatedAt = new Date().toISOString();
     save(db);

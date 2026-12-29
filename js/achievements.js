@@ -1,3 +1,4 @@
+// ========== JS: Thành tích ==========
 // Thành tựu kiểu Minecraft (lưu trong trình duyệt, riêng từng tài khoản)
 const Ach = (() => {
   const LIST = [
@@ -14,15 +15,23 @@ const Ach = (() => {
     ['code3', '☕', 'Máy chạy bằng cà phê', 'Đạt 10/10 ở 3 bài code'],
     ['boss3', '🏹', 'Thợ săn boss', 'Thắng 3 chủ đề'],
     ['boss12', '🐉', 'Chúa tể C++', 'Thắng cả 12 chủ đề'],
+    ['goodjob', '🌟', 'Good job', 'Được giảng viên chấm 10 điểm bài code'],
+    ['wow', '🏆', 'WOWWWWW', 'Đạt 10/10 bài code ở cả 12 chủ đề'],
   ].map(([id, icon, name, how]) => ({ id, icon, name, how }));
   const key = () => 'ach-' + me().id;
-  const load = () => Object.assign({ got: {}, won: [], lost: [], code10: [], quiz: [] }, JSON.parse(localStorage.getItem(key()) || '{}'));
-  const store = s => localStorage.setItem(key(), JSON.stringify(s));
+  const load = () =>
+    Object.assign(
+      { got: {}, won: [], lost: [], code10: [], quiz: [] },
+      JSON.parse(localStorage.getItem(key()) || '{}'),
+    );
+  const store = (s) => localStorage.setItem(key(), JSON.stringify(s));
   const queue = () => JSON.parse(sessionStorage.getItem('achQueue') || '[]');
-  const push = items => sessionStorage.setItem('achQueue', JSON.stringify([...queue(), ...items]));
+  const push = (items) =>
+    sessionStorage.setItem('achQueue', JSON.stringify([...queue(), ...items]));
 
   const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = '../css/achievements.css';
+  style.rel = 'stylesheet';
+  style.href = '../css/achievements.css';
   document.head.appendChild(style);
 
   let showing = false;
@@ -30,28 +39,79 @@ const Ach = (() => {
     if (showing) return;
     const [next, ...rest] = queue();
     if (!next) return;
-    const a = LIST.find(x => x.id === next.id);
+    const a = LIST.find((x) => x.id === next.id);
     sessionStorage.setItem('achQueue', JSON.stringify(rest));
     showing = true;
+    if (a.id === 'wow') return celebrate(a);
     const el = document.createElement('div');
-    el.className = 'mc-toast'; el.setAttribute('role', 'status');
-    el.innerHTML = `<span class="mc-icon">${a.icon}</span><span><b>${next.again ? 'Lại đạt thành tựu!' : 'Đã đạt được thành tựu!'}</b><strong>${a.name}</strong><small>${a.how}</small></span>`;
+    el.className = 'mc-toast';
+    el.setAttribute('role', 'status');
+    el.innerHTML = /* HTML */ `<span class="mc-icon">${a.icon}</span
+      ><span
+        ><b>${next.again ? 'Lại đạt thành tựu!' : 'Đã đạt được thành tựu!'}</b
+        ><strong>${a.name}</strong><small>${a.how}</small></span
+      >`;
     document.body.appendChild(el);
-    setTimeout(() => { el.remove(); showing = false; flush(); }, 4200);
+    setTimeout(() => {
+      el.remove();
+      showing = false;
+      flush();
+    }, 4200);
+  }
+
+  // Màn ăn mừng toàn màn hình, đóng khi người dùng bấm nút
+  function celebrate(a) {
+    const el = document.createElement('dialog');
+    el.className = 'wow';
+    const confetti = Array.from(
+      { length: 60 },
+      (_, i) =>
+        /* HTML */ `<i
+          style="left:${Math.random() * 100}%;background:hsl(${(i * 47) % 360} 90% 60%);animation-delay:${Math.random() * 2}s"
+        ></i>`,
+    ).join('');
+    el.innerHTML = /* HTML */ `<div class="confetti" aria-hidden="true">${confetti}</div>
+      <p class="wow-icon">${a.icon}</p>
+      <h2>WOWWWWW!</h2>
+      <p>Bạn đã chinh phục code của cả 12 chủ đề.</p>
+      <button autofocus>Tuyệt vời</button>`;
+    el.querySelector('button').onclick = () => el.close();
+    el.onclose = () => {
+      el.remove();
+      showing = false;
+      flush();
+    };
+    document.body.appendChild(el);
+    el.showModal();
+  }
+
+  // Số chủ đề đã có ít nhất một bài code đạt 10/10
+  function topicsDone(ids) {
+    const problems = JSON.parse(localStorage.getItem('db') || '{}').problems || [];
+    return new Set(
+      ids.map((id) => problems.find((p) => p.id === id)?.topicId).filter(Boolean),
+    ).size;
   }
 
   // Mở khóa các id; repeat = thành tựu vẫn hiện lại nếu đã có
   function unlock(s, ids, repeat) {
-    const fresh = ids.filter(id => !s.got[id]);
-    fresh.forEach(id => s.got[id] = new Date().toISOString());
+    const fresh = ids.filter((id) => !s.got[id]);
+    fresh.forEach((id) => (s.got[id] = new Date().toISOString()));
     store(s);
-    push(fresh.length ? fresh.map(id => ({ id })) : repeat ? [{ id: repeat, again: true }] : []);
+    push(
+      fresh.length
+        ? fresh.map((id) => ({ id }))
+        : repeat
+          ? [{ id: repeat, again: true }]
+          : [],
+    );
   }
-  const byScore = n => n >= 10 ? 's10' : n === 9 ? 's9' : n === 8 ? 's8' : null;
-  const isNight = at => new Date(at).getHours() < 5;
+  const byScore = (n) => (n >= 10 ? 's10' : n === 9 ? 's9' : n === 8 ? 's8' : null);
+  const isNight = (at) => new Date(at).getHours() < 5;
 
   function code({ score, problemId, at = new Date().toISOString() }, quiet) {
-    const s = load(), ids = ['code1'];
+    const s = load(),
+      ids = ['code1'];
     const rank = byScore(score);
     if (rank) ids.push(rank);
     else if (score >= 5) ids.push('mid');
@@ -59,13 +119,16 @@ const Ach = (() => {
     if (score === 10 && !s.code10.includes(problemId)) s.code10.push(problemId);
     if (s.code10.length >= 3) ids.push('code3');
     if (isNight(at)) ids.push('night');
+    if (topicsDone(s.code10) >= 12) ids.push('wow');
     unlock(s, ids, quiet ? null : rank);
   }
 
   // Boss gục sau 16 câu đúng, nên điểm = số câu đúng / số câu đã trả lời
   function quiz({ topic, correct, wrong, hp, passed }) {
-    const s = load(), at = new Date().toISOString(), ids = [];
-    const score = Math.round(10 * correct / (correct + wrong || 1));
+    const s = load(),
+      at = new Date().toISOString(),
+      ids = [];
+    const score = Math.round((10 * correct) / (correct + wrong || 1));
     s.quiz.push({ topic, score, passed, at });
     if (!passed) {
       if (!s.lost.includes(topic)) s.lost.push(topic);
@@ -84,7 +147,31 @@ const Ach = (() => {
     flush();
   }
 
-  const preview = () => { push([{ id: 's10' }]); flush(); };
-  addEventListener('DOMContentLoaded', () => { if (me()) flush(); });
+  const preview = () => {
+    push([{ id: 's10' }]);
+    flush();
+  };
+  // Bài được giảng viên chấm (đã cập nhật sau khi nộp) đạt 10 điểm
+  function graded() {
+    const u = me(),
+      db = JSON.parse(localStorage.getItem('db') || 'null');
+    if (
+      u.role === 'student' &&
+      db?.submissions.some(
+        (x) =>
+          x.userId === u.id &&
+          x.status === 'Đã chấm' &&
+          x.score === 10 &&
+          x.updatedAt !== x.createdAt,
+      )
+    )
+      unlock(load(), ['goodjob']);
+  }
+  addEventListener('DOMContentLoaded', () => {
+    if (me()) {
+      graded();
+      flush();
+    }
+  });
   return { LIST, load, code, quiz, flush, preview };
 })();

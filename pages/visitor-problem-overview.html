@@ -1,30 +1,106 @@
 <!doctype html>
+<!-- ===== HTML: Tổng quan bài tập (khách) ===== -->
 <html lang="vi">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tổng quan bài tập | CodeSkill C++</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/overview.css"></head>
-<body class="overview">
-<header><nav></nav></header>
-<main></main>
+  <!-- Phần khai báo: tiêu đề và file CSS -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tổng quan bài tập | CodeSkill C++</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/overview.css" />
+  </head>
+  <body class="overview">
+    <!-- Thanh menu (app.js tự điền) -->
+    <header><nav></nav></header>
+    <!-- Nội dung chính -->
+    <main></main>
 
-<template id="overview-view">
-    <h1>Tổng quan bài tập</h1>
-    <p class="intro">Lộ trình luyện C++ gồm 12 phần với 24 bài tập, đi từ chương trình đầu tiên đến lập trình hướng đối tượng và vector. Hãy <a href="login.html">đăng nhập</a> để bắt đầu làm bài.</p>
-    <ol class="parts">
-      <li><span class="num">1</span><h2>Cấu trúc chương trình</h2><p>Làm quen với khung một chương trình C++, hàm main và lệnh in ra màn hình.</p><small>2 bài · Dễ</small></li>
-      <li><span class="num">2</span><h2>Biến và kiểu dữ liệu</h2><p>Khai báo biến, chọn kiểu dữ liệu, nhập và xuất giá trị.</p><small>2 bài · Dễ</small></li>
-      <li><span class="num">3</span><h2>Toán tử</h2><p>Dùng phép toán số học, chia lấy dư và biểu thức logic.</p><small>2 bài · Dễ</small></li>
-      <li><span class="num">4</span><h2>Câu điều kiện</h2><p>Rẽ nhánh chương trình theo điều kiện và so sánh các giá trị.</p><small>2 bài · Dễ đến Trung bình</small></li>
-      <li><span class="num">5</span><h2>Vòng lặp</h2><p>Lặp lại công việc để tính tổng, tích và xử lý dãy số.</p><small>2 bài · Trung bình</small></li>
-      <li><span class="num">6</span><h2>Mảng</h2><p>Lưu và duyệt nhiều phần tử trong mảng một chiều, hai chiều.</p><small>2 bài · Trung bình</small></li>
-      <li><span class="num">7</span><h2>Hàm</h2><p>Chia chương trình thành các hàm có tham số và giá trị trả về.</p><small>2 bài · Trung bình</small></li>
-      <li><span class="num">8</span><h2>Con trỏ</h2><p>Hiểu địa chỉ bộ nhớ và thay đổi giá trị thông qua con trỏ.</p><small>2 bài · Trung bình</small></li>
-      <li><span class="num">9</span><h2>Chuỗi</h2><p>Đọc, duyệt và biến đổi các ký tự trong chuỗi.</p><small>2 bài · Trung bình</small></li>
-      <li><span class="num">10</span><h2>Struct</h2><p>Gom nhiều dữ liệu liên quan thành một kiểu riêng.</p><small>2 bài · Trung bình</small></li>
-      <li><span class="num">11</span><h2>Class và OOP</h2><p>Xây dựng lớp với thuộc tính, phương thức và đóng gói dữ liệu.</p><small>2 bài · Trung bình</small></li>
-      <li><span class="num">12</span><h2>Vector</h2><p>Dùng mảng động của thư viện chuẩn để sắp xếp và lọc dữ liệu.</p><small>2 bài · Trung bình</small></li>
-    </ol>
-</template>
+    <!-- Khuôn giao diện, JS sao chép vào main -->
+    <template id="overview-view">
+      <h1>Tổng quan bài tập</h1>
+      <p class="intro">
+        Lộ trình luyện C++ gồm 12 phần với 24 bài tập, đi từ chương trình đầu tiên đến lập
+        trình hướng đối tượng và vector. Hãy <a href="login.html">đăng nhập</a> để bắt đầu
+        làm bài.
+      </p>
+      <ol class="parts">
+        <li>
+          <span class="num">1</span>
+          <h2>Cấu trúc chương trình</h2>
+          <p>Làm quen với khung một chương trình C++, hàm main và lệnh in ra màn hình.</p>
+          <small>2 bài · Dễ</small>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <h2>Biến và kiểu dữ liệu</h2>
+          <p>Khai báo biến, chọn kiểu dữ liệu, nhập và xuất giá trị.</p>
+          <small>2 bài · Dễ</small>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <h2>Toán tử</h2>
+          <p>Dùng phép toán số học, chia lấy dư và biểu thức logic.</p>
+          <small>2 bài · Dễ</small>
+        </li>
+        <li>
+          <span class="num">4</span>
+          <h2>Câu điều kiện</h2>
+          <p>Rẽ nhánh chương trình theo điều kiện và so sánh các giá trị.</p>
+          <small>2 bài · Dễ đến Trung bình</small>
+        </li>
+        <li>
+          <span class="num">5</span>
+          <h2>Vòng lặp</h2>
+          <p>Lặp lại công việc để tính tổng, tích và xử lý dãy số.</p>
+          <small>2 bài · Trung bình</small>
+        </li>
+        <li>
+          <span class="num">6</span>
+          <h2>Mảng</h2>
+          <p>Lưu và duyệt nhiều phần tử trong mảng một chiều, hai chiều.</p>
+          <small>2 bài · Trung bình</small>
+        </li>
+        <li>
+          <span class="num">7</span>
+          <h2>Hàm</h2>
+          <p>Chia chương trình thành các hàm có tham số và giá trị trả về.</p>
+          <small>2 bài · Trung bình</small>
+        </li>
+        <li>
+          <span class="num">8</span>
+          <h2>Con trỏ</h2>
+          <p>Hiểu địa chỉ bộ nhớ và thay đổi giá trị thông qua con trỏ.</p>
+          <small>2 bài · Trung bình</small>
+        </li>
+        <li>
+          <span class="num">9</span>
+          <h2>Chuỗi</h2>
+          <p>Đọc, duyệt và biến đổi các ký tự trong chuỗi.</p>
+          <small>2 bài · Trung bình</small>
+        </li>
+        <li>
+          <span class="num">10</span>
+          <h2>Struct</h2>
+          <p>Gom nhiều dữ liệu liên quan thành một kiểu riêng.</p>
+          <small>2 bài · Trung bình</small>
+        </li>
+        <li>
+          <span class="num">11</span>
+          <h2>Class và OOP</h2>
+          <p>Xây dựng lớp với thuộc tính, phương thức và đóng gói dữ liệu.</p>
+          <small>2 bài · Trung bình</small>
+        </li>
+        <li>
+          <span class="num">12</span>
+          <h2>Vector</h2>
+          <p>Dùng mảng động của thư viện chuẩn để sắp xếp và lọc dữ liệu.</p>
+          <small>2 bài · Trung bình</small>
+        </li>
+      </ol>
+    </template>
 
-<script src="../js/app.js"></script>
-<script src="../js/modules/visitor-problem-overview.js"></script>
-</body>
+    <!-- Các file JavaScript của trang -->
+    <script src="../js/app.js"></script>
+    <script src="../js/modules/visitor-problem-overview.js"></script>
+  </body>
 </html>

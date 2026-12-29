@@ -1,0 +1,158 @@
+/* ========== CSS: Giao diện quản trị kiểu Windows 11 Settings ========== */
+
+/* Nền chung */
+body.admin {
+  margin: 0;
+  padding: 0;
+  background: #202020;
+  color: #fff;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+body.admin > header,
+body.admin > h1 {
+  display: none;
+}
+body.admin > main {
+  max-width: none;
+  margin: 0;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 34px;
+}
+
+/* Thanh bên: hồ sơ và menu */
+.side .user {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 14px;
+  margin-bottom: 24px;
+  background: #2b2b2b;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.avatar {
+  flex: 0 0 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #555;
+  font-size: 32px;
+}
+.side a,
+.side button {
+  display: flex;
+  gap: 18px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 5px;
+  padding: 10px 16px;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: #fff;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+.side a:hover,
+.side button:hover,
+.side a[aria-current] {
+  background: #2d2d2d;
+}
+.side a[aria-current] {
+  border-left-color: #4cc2ff;
+}
+
+/* Ô tìm kiếm và tiêu đề */
+.content-admin {
+  max-width: 840px;
+}
+.search {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 9px 20px;
+  border: 1px solid #383838;
+  border-bottom: 2px solid #4cc2ff;
+  border-radius: 20px;
+  background: #2b2b2b;
+  color: #fff;
+}
+.content-admin h2 {
+  font-size: 34px;
+  margin: 22px 0;
+}
+
+/* Thẻ và từng dòng cài đặt */
+.panel {
+  margin-bottom: 12px;
+  background: #2b2b2b;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.panel h3 {
+  margin: 0;
+  padding: 28px 28px 4px;
+}
+.panel > p {
+  margin: 0;
+  padding: 0 28px 24px;
+  color: #c5c5c5;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 54px;
+  padding: 14px 28px;
+  border-top: 1px solid #202020;
+  color: #fff;
+  text-decoration: none;
+}
+.item[hidden] {
+  display: none;
+}
+.item > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.item small {
+  display: block;
+  color: #c5c5c5;
+}
+a.item:hover {
+  background: #333;
+}
+
+/* Công tắc bật/tắt */
+.item input[type='checkbox'] {
+  appearance: none;
+  width: 48px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #999;
+  border-radius: 20px;
+  background: radial-gradient(circle at 12px 50%, #ccc 7px, transparent 8px);
+  cursor: pointer;
+}
+.item input[type='checkbox']:checked {
+  border-color: #4cc2ff;
+  background: radial-gradient(circle at 34px 50%, #000 7px, #4cc2ff 8px);
+}
+.item input:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Màn hình hẹp: xếp dọc */
+@media (max-width: 800px) {
+  body.admin > main {
+    grid-template-columns: 1fr;
+  }
+}
