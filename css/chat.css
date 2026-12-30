@@ -1,0 +1,52 @@
+/* ========== CSS: Trò chuyện kiểu ứng dụng nhắn tin ========== */
+
+/* Khung 2 cột */
+main.chat-page { max-width: 1200px; margin: 12px auto; padding: 0 12px; }
+.msg {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  height: calc(100vh - 170px);
+  min-height: 440px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.msg input { flex: 1; min-width: 0; margin: 0; padding: 10px 16px; border: 0; border-radius: 20px; background: #f0f2f5; color: #111; }
+.msg button { border: 0; cursor: pointer; }
+
+/* Cột trái: danh sách đoạn chat */
+.msg-side { padding: 12px; overflow: auto; border-right: 1px solid #ddd; }
+.msg-side h2 { margin: 4px 4px 12px; }
+.msg-side #find { width: 100%; box-sizing: border-box; }
+#create { display: flex; gap: 8px; }
+#rooms button { display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 0; padding: 8px; border-radius: 10px; background: none; color: #111; text-align: left; }
+#rooms button:hover { background: #f2f2f2; }
+#rooms button[aria-pressed='true'] { background: #e7f0ff; }
+#rooms button > span:last-child { min-width: 0; }
+#rooms small { display: block; color: #65676b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Ảnh đại diện */
+.ava { flex: 0 0 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #0a84ff, #6f5cff); color: #fff; font-weight: 700; text-transform: uppercase; }
+
+/* Cột phải: tiêu đề, tin nhắn, ô nhập */
+.msg-main { display: flex; flex-direction: column; min-height: 0; }
+.msg-main h3 { margin: 0; padding: 16px; border-bottom: 1px solid #ddd; }
+#log { flex: 1; overflow: auto; padding: 16px; }
+.bubble-row { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 8px; }
+.bubble-row .ava { flex-basis: 30px; height: 30px; font-size: 13px; }
+.bubble-row > div { max-width: 70%; }
+.bubble-row small { color: #65676b; margin-left: 12px; }
+.bubble { margin: 2px 0 0; padding: 9px 14px; border-radius: 18px; background: #f0f2f5; overflow-wrap: anywhere; }
+.mine { justify-content: flex-end; }
+.mine .bubble { max-width: 70%; background: #0a7cff; color: #fff; }
+#send { display: flex; gap: 8px; padding: 12px; }
+#send button { background: none; color: #0a7cff; font-size: 22px; }
+
+/* Màn hình hẹp: xếp dọc */
+@media (max-width: 700px) {
+  .msg { grid-template-columns: 1fr; height: auto; }
+  .msg-side { max-height: 240px; }
+  .msg-main { height: 70vh; }
+}

@@ -6,18 +6,26 @@ page((db, m) => {
   const name = (d, id) => d.users.find((x) => x.id === id)?.name || 'Ẩn danh';
   let room = null; // null = kênh chung
 
-  m.innerHTML = /* HTML */ `<div id="rooms" class="row"></div>
-    ${u.role === 'teacher' ? '<form id="create" class="card row"><input name="n" placeholder="Tên lớp mới" required maxlength="60"><button>Tạo lớp</button></form>' : ''}
-    ${u.role === 'student' ? '<div class="card"><input id="find" type="search" placeholder="Tìm giảng viên theo tên hoặc Gmail"><div id="found"></div></div>' : ''}
-    <div class="card">
-      <h2 id="title"></h2>
-      <div id="log" class="chat-log"></div>
-      <form id="send" class="row">
-        <input name="t" placeholder="Nhập tin nhắn" required maxlength="500" /><button>
-          Gửi
-        </button>
+  // Khung 2 cột: danh sách đoạn chat bên trái, nội dung bên phải
+  m.innerHTML = /* HTML */ `<div class="msg">
+    <aside class="msg-side">
+      <h2>Đoạn chat</h2>
+      ${u.role === 'teacher' ? '<form id="create"><input name="n" placeholder="Tên lớp mới" required maxlength="60"><button>Tạo</button></form>' : ''}
+      ${u.role === 'student' ? '<input id="find" type="search" placeholder="Tìm giảng viên theo tên, Gmail"><div id="found"></div>' : ''}
+      <div id="rooms"></div>
+    </aside>
+    <section class="msg-main">
+      <h3 id="title"></h3>
+      <div id="log"></div>
+      <form id="send">
+        <input name="t" placeholder="Aa" aria-label="Tin nhắn" autocomplete="off" required maxlength="500" />
+        <button aria-label="Gửi">➤</button>
       </form>
-    </div>`;
+    </section>
+  </div>`;
+
+  // Ảnh đại diện là chữ cái đầu của tên
+  const avatar = (text) => `<span class="ava">${esc(text.trim()[0] || '?')}</span>`;
 
   const mine = (d) =>
     d.classes.filter((c) => c.teacherId === u.id || c.studentIds.includes(u.id));
@@ -26,12 +34,13 @@ page((db, m) => {
       list = mine(d);
     if (!list.some((c) => c.id === room)) room = null;
     $('#rooms').innerHTML = [{ id: null, name: 'Kênh chung' }, ...list]
-      .map(
-        (c) =>
-          /* HTML */ `<button data-room="${c.id ?? ''}" aria-pressed="${c.id === room}">
-            ${esc(c.name)}
-          </button>`,
-      )
+      .map((c) => {
+        const last = d.messages.filter((x) => x.classId === c.id).pop();
+        return `<button data-room="${c.id ?? ''}" aria-pressed="${c.id === room}">
+          ${avatar(c.name)}
+          <span><b>${esc(c.name)}</b><small>${esc(last?.text || 'Chưa có tin nhắn')}</small></span>
+        </button>`;
+      })
       .join('');
     const c = list.find((x) => x.id === room);
     $('#title').textContent = c
@@ -40,7 +49,13 @@ page((db, m) => {
     $('#log').innerHTML =
       d.messages
         .filter((x) => x.classId === room)
-        .map((x) => /* HTML */ `<p><b>${esc(name(d, x.userId))}:</b> ${esc(x.text)}</p>`)
+        .map((x) =>
+          x.userId === u.id
+            ? `<div class="bubble-row mine"><p class="bubble">${esc(x.text)}</p></div>`
+            : `<div class="bubble-row">${avatar(name(d, x.userId))}
+                <div><small>${esc(name(d, x.userId))}</small><p class="bubble">${esc(x.text)}</p></div>
+              </div>`,
+        )
         .join('') || '<p>Chưa có tin nhắn.</p>';
     $('#log').scrollTop = 1e9;
     m.querySelectorAll('[data-room]').forEach(
@@ -124,11 +139,4 @@ page((db, m) => {
   };
   addEventListener('storage', draw);
   draw();
-  m.insertAdjacentHTML(
-    'afterbegin',
-    Home.banner(
-      'Trò chuyện <span>lớp học</span>',
-      'Trao đổi ở kênh chung hoặc trong lớp của bạn.',
-    ),
-  );
 });
