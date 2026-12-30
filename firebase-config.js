@@ -1,7 +1,7 @@
 // ========== JS: Cấu hình Firebase ==========
 // Thông tin web app lấy từ Firebase Console (Project settings > Your apps)
 // social.js sẽ tự tải SDK từ Google và khởi tạo bằng cấu hình này
-const firebaseConfig = {
+window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyBt8oWp9tTSv96xfn-Mwn1QNd2uLuedXCw",
   authDomain: "web-c-648f6.firebaseapp.com",
   projectId: "web-c-648f6",
