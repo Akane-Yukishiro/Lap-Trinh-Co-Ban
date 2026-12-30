@@ -109,6 +109,17 @@ const Ach = (() => {
   const byScore = (n) => (n >= 10 ? 's10' : n === 9 ? 's9' : n === 8 ? 's8' : null);
   const isNight = (at) => new Date(at).getHours() < 5;
 
+  // Lời của mèo linh vật theo điểm
+  function cheer(n) {
+    sessionStorage.setItem(
+      'buddySay',
+      n >= 8 ? 'Good job! 🌟 Meowww~~~~'
+        : n >= 5 ? 'Tiềm năng đó! ✨'
+          : 'Không sao, sửa một chút rồi thử lại nha 🐾',
+    );
+    dispatchEvent(new Event('buddy'));
+  }
+
   function code({ score, problemId, at = new Date().toISOString() }, quiet) {
     const s = load(),
       ids = ['code1'];
@@ -121,6 +132,7 @@ const Ach = (() => {
     if (isNight(at)) ids.push('night');
     if (topicsDone(s.code10) >= 12) ids.push('wow');
     unlock(s, ids, quiet ? null : rank);
+    if (!quiet) cheer(score);
   }
 
   // Boss gục sau 16 câu đúng, nên điểm = số câu đúng / số câu đã trả lời
@@ -132,6 +144,7 @@ const Ach = (() => {
     s.quiz.push({ topic, score, passed, at });
     if (!passed) {
       if (!s.lost.includes(topic)) s.lost.push(topic);
+      cheer(0);
       return store(s);
     }
     if (!s.won.includes(topic)) s.won.push(topic);
@@ -144,6 +157,7 @@ const Ach = (() => {
     if (s.won.length >= 12) ids.push('boss12');
     if (isNight(at)) ids.push('night');
     unlock(s, ids, rank || 'quiz1');
+    cheer(score >= 5 ? score : 5);
     flush();
   }
 
@@ -165,7 +179,11 @@ const Ach = (() => {
           x.updatedAt !== x.createdAt,
       )
     )
-      unlock(load(), ['goodjob']);
+      {
+      const s = load();
+      if (!s.got.goodjob) cheer(10);
+      unlock(s, ['goodjob']);
+    }
   }
   addEventListener('DOMContentLoaded', () => {
     if (me()) {

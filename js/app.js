@@ -107,6 +107,11 @@ async function page(render) {
     sc.onload = () => Streak(u.id);
     document.body.appendChild(sc);
   }
+  if (u) {
+    const sc = document.createElement('script');
+    sc.src = '../js/buddy.js';
+    document.body.appendChild(sc);
+  }
   const main = $('main');
   main.textContent = 'Đang tải…';
   try {
