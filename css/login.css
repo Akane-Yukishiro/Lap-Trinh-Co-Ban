@@ -1,219 +1,563 @@
-/* ========== CSS: Đăng nhập ========== */
-body.auth {
-  padding: 0;
-  background: #fff;
-  color: #14233b;
-}
+/* CodeSkill C++ - Tactical Login */
 body.auth {
   min-height: 100vh;
+  padding: 0;
   display: flex;
   flex-direction: column;
+  background-color: var(--text) !important;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  color: var(--text) !important;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
 }
-body.auth > main {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  max-width: none;
-  flex: 1;
+
+/* Header ngang 1 dòng, giống ngôn ngữ tactical của trang lỗi */
+body.auth > header {
+  flex: none;
+  border-bottom: 2px solid var(--accent);
+  background: var(--header-bg) !important;
+}
+
+body.auth > header nav {
   width: 100%;
-  margin: 0;
-  padding: 0;
+  max-width: none;
+  min-height: 70px;
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  white-space: nowrap;
+  padding: 10px clamp(16px, 4vw, 56px);
 }
-.auth * {
-  box-sizing: border-box;
+
+body.auth header .brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 0;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+body.auth header .brand::after {
+  content: "CODESkill C++";
+  font-size: 16px;
+}
+
+body.auth header .brand-logo {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 15px;
+  box-shadow: none;
+}
+
+body.auth header .menu {
+  width: auto;
+  display: flex;
+  flex: 1;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+
+body.auth header .menu a {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+body.auth header .menu a:not(.btn-primary) {
+  min-height: 34px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.auth header .menu a[href="visitor-problem-overview.html"] {
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+body.auth header .menu a[href="visitor-problem-overview.html"]::after {
+  content: "Tổng Quan";
+  color: var(--text-secondary);
+  font-size: 12px !important;
+}
+
+body.auth header .menu a[href="visitor-problem-statements.html"] {
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+body.auth header .menu a[href="visitor-problem-statements.html"]::after {
+  content: "Đề Bài Mẫu";
+  color: var(--text-secondary);
+  font-size: 12px !important;
+}
+
+body.auth header .menu a[href="visitor-topic-feedback.html"] {
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+body.auth header .menu a[href="visitor-topic-feedback.html"]::after {
+  content: "Góp Ý Chủ Đề";
+  color: var(--text-secondary);
+  font-size: 12px !important;
+}
+
+body.auth header .menu a[href="visitor-problem-statements.html"]::before,
+body.auth header .menu a[href="visitor-topic-feedback.html"]::before {
+  content: "/";
+  margin-right: 28px;
+  color: var(--accent);
+  font-size: 12px;
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+body.auth header .menu a:hover,
+body.auth header .menu a[aria-current] {
+  background: transparent;
+  color: var(--accent);
+}
+
+body.auth header .menu a[href]:hover::after,
+body.auth header .menu a[href][aria-current]::after {
+  color: var(--accent);
+}
+
+body.auth header .menu a.btn-primary {
+  position: absolute;
+  top: 50%;
+  right: clamp(16px, 4vw, 56px);
+  transform: translateY(-50%);
+  min-height: 38px;
+  margin-left: 0;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent) !important;
+  color: var(--text-inverse) !important;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%
+  );
+  box-shadow: none;
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+body.auth header .menu a.btn-primary::after {
+  content: "ĐĂNG NHẬP ↗";
+  color: var(--text-inverse);
+  font-size: 12px !important;
+}
+
+body.auth header .menu a.btn-primary,
+body.auth button.submit {
+  text-shadow: none;
+}
+
+body.auth header .menu a.btn-primary:hover,
+body.auth header .menu a.btn-primary[aria-current] {
+  background: var(--accent-hover) !important;
+  color: transparent !important;
+}
+
+body.auth header .menu a.btn-primary:hover::after,
+body.auth header .menu a.btn-primary[aria-current]::after {
+  color: var(--text-inverse);
+}
+
+/* Main / form card */
+body.auth > main {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 70px);
+  margin: 0;
+  padding: clamp(24px, 5vw, 72px) 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+  flex: 1;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    var(--bg);
+  background-size: 44px 44px;
 }
 
 .auth-left {
+  width: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 32px 40px;
-}
-.auth-box {
-  width: 100%;
-  max-width: 360px;
-  margin: auto;
-  padding: 32px 0;
-}
-.auth-box h1 {
-  margin: 0 0 6px;
-  font-size: 32px;
-  letter-spacing: -0.5px;
-}
-.sub {
-  margin: 0 0 24px;
-  color: #55627a;
-  font-size: 15px;
-}
-.auth-left footer {
-  font-size: 13px;
-  color: #55627a;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
 
-.auth input:not([type='checkbox']) {
-  width: 100%;
-  height: 44px;
+.auth-box {
+  width: min(100%, 460px);
   margin: 0;
-  padding: 0 14px;
-  border: 1px solid #cfd6e4;
-  border-radius: 10px;
-  font-size: 15px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface) !important;
+  color: var(--text);
+  box-shadow: 0 24px 70px var(--shadow-card);
 }
-.auth button {
-  height: 44px;
-  margin: 0;
-  border: 1px solid #dfe3ea;
-  border-radius: 10px;
-  background: #fff;
-  color: #14233b;
-  font-weight: 600;
-  font-size: 15px;
-  cursor: pointer;
+
+.auth-box::before {
+  content: "// AUTH_GATE";
+  display: block;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
+
+.auth-box h1 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-family: "Barlow Condensed", "Rajdhani", sans-serif;
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.sub {
+  margin: 0 0 24px;
+  color: var(--text-secondary);
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.auth-left footer {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
 .social {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 10px;
 }
+
+.auth button {
+  height: 44px;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.auth button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
 .or {
   display: flex;
   align-items: center;
   gap: 12px;
   margin: 20px 0;
-  color: #55627a;
-  font-size: 13px;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
 }
+
 .or::before,
 .or::after {
-  content: '';
+  content: "";
   flex: 1;
   height: 1px;
-  background: #dfe3ea;
+  background: var(--surface-2);
 }
+
 .auth form label {
   display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
-  font-weight: 600;
+  margin-bottom: 7px;
+  color: var(--text-secondary);
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
 }
+
+.auth input:not([type="checkbox"]) {
+  width: 100%;
+  height: 46px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 14px;
+  caret-color: var(--accent);
+}
+
+.auth input:not([type="checkbox"]):hover {
+  border-color: var(--border-strong);
+}
+
+.auth input:not([type="checkbox"]):focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
 .row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   margin-top: 16px;
 }
+
 .row a,
 .signup a {
-  color: #253a6b;
-  font-size: 14px;
-  font-weight: 600;
+  color: var(--accent);
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 12px;
+  font-weight: 700;
   text-decoration: none;
 }
+
+.row a:hover,
+.signup a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
 .pass {
   position: relative;
 }
+
 .auth .pass input {
-  padding-right: 64px;
+  padding-right: 72px;
 }
+
 .auth .pass button {
   position: absolute;
-  right: 4px;
-  top: 4px;
+  top: 5px;
+  right: 5px;
+  width: 58px;
   height: 36px;
-  padding: 0 10px;
+  padding: 0;
   border: 0;
-  font-size: 13px;
-  color: #55627a;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-3) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px;
 }
+
+.auth .pass button:hover {
+  border-color: var(--accent);
+  color: var(--accent) !important;
+}
+
 .auth form label.keep {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 14px 0 18px;
+  margin: 15px 0 18px;
+  color: var(--text-secondary);
+  font-size: 11px;
   font-weight: 400;
+  text-transform: none;
 }
+
 .keep input {
   width: 17px;
   height: 17px;
   margin: 0;
-  accent-color: #253a6b;
+  accent-color: var(--accent);
 }
+
 .auth button.submit {
   width: 100%;
   height: 48px;
-  background: #253a6b;
-  border-color: #253a6b;
-  color: #fff;
+  border: 1px solid var(--accent);
+  background: var(--accent) !important;
+  color: var(--text-inverse) !important;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%
+  );
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
+
 .auth button.submit:hover {
-  background: #1b2c54;
+  border-color: var(--accent-hover);
+  background: var(--accent-hover) !important;
+  color: var(--text-inverse) !important;
 }
+
+.auth button.submit::after {
+  content: " ↗";
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.85em;
+}
+
 .bad {
   min-height: 1.5em;
   margin: 8px 0 0;
-  font-size: 14px;
+  color: var(--error) !important;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 12px;
 }
+
 .signup {
+  margin: 20px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
   text-align: center;
-  font-size: 14px;
-  color: #55627a;
 }
 
-/* Ảnh nền: đặt file tại img/login-bg.jpg; chưa có ảnh thì hiện màu chuyển */
 .auth-art {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 24px;
-  margin: 8px 8px 8px 0;
-  padding: 24px 32px 40px;
-  border-radius: 18px;
-  color: #fff;
-  background:
-    linear-gradient(transparent 50%, rgba(8, 15, 35, 0.8)),
-    url('../img/login-bg.jpg') center/cover,
-    linear-gradient(160deg, #6c86bd, #253a6b 60%, #111c38);
-}
-.badge {
-  align-self: flex-end;
-  padding: 8px 16px;
-  border-radius: 99px;
-  background: #fff;
-  color: #14233b;
-  font-size: 13px;
-  font-weight: 600;
-}
-.auth-art p {
-  max-width: 440px;
-  margin: 0;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.35;
+  display: none;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
+  body.auth > header nav {
+    min-height: 62px;
+    gap: 16px;
+    padding: 8px 16px;
+  }
+
+  body.auth header .menu {
+    justify-content: center;
+  }
+
+  body.auth header .menu a:not(.btn-primary) {
+    padding: 0 8px;
+  }
+
+  body.auth header .menu a[href="visitor-problem-statements.html"]::before,
+  body.auth header .menu a[href="visitor-topic-feedback.html"]::before {
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  body.auth > header nav {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  body.auth header .brand {
+    flex: 1;
+  }
+
+  body.auth header .menu {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 4px 0;
+  }
+
+  body.auth header .menu a {
+    flex: none;
+  }
+
+  body.auth header .menu a:not(.btn-primary) {
+    padding: 0 7px;
+  }
+
+  body.auth header .menu a[href="visitor-problem-statements.html"]::before,
+  body.auth header .menu a[href="visitor-topic-feedback.html"]::before {
+    margin-right: 7px;
+  }
+
+  body.auth header .menu a.btn-primary {
+    right: 16px;
+  }
+
   body.auth > main {
+    min-height: calc(100vh - 110px);
+    padding: 24px 12px;
+    background-size: 32px 32px;
+  }
+
+  .auth-box {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 430px) {
+  body.auth header .brand::after {
+    content: "CODESkill C++";
+  }
+
+  body.auth header .menu a:not(.btn-primary) {
+    font-size: 10px;
+  }
+
+  body.auth header .menu a[href="visitor-problem-overview.html"]::after,
+  body.auth header .menu a[href="visitor-problem-statements.html"]::after,
+  body.auth header .menu a[href="visitor-topic-feedback.html"]::after {
+    font-size: 10px !important;
+  }
+
+  body.auth header .menu a.btn-primary {
+    right: 12px;
+    width: auto;
+    margin: 0;
+  }
+
+  .social {
     grid-template-columns: 1fr;
   }
-  .auth-left {
-    padding: 16px 20px;
-  }
-  .auth-art {
-    display: none;
-  }
-}
-
-/* Video YouTube trong khung ảnh */
-.auth-art {
-  position: relative;
-  isolation: isolate;
-}
-.auth-art .yt {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-  border-radius: 12px;
-  background: #000;
-}
-.auth-art .yt {
-  pointer-events: none;
 }

@@ -4,20 +4,20 @@
   flex-wrap: wrap;
   gap: 20px;
   align-items: center;
-  background: #fff;
-  border: 1px solid #d8deea;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-top: 6px solid var(--c);
-  border-radius: 6px;
+  border-radius: 2px;
   padding: 16px 20px;
 }
 .score.ok {
-  --c: #15803d;
+  --c: var(--success);
 }
 .score.mid {
-  --c: #b45309;
+  --c: var(--surface);
 }
 .score.bad {
-  --c: #b91c1c;
+  --c: var(--error);
 }
 .score > b {
   font-size: 64px;
@@ -26,7 +26,7 @@
 }
 .score > b small {
   font-size: 22px;
-  color: #64748b;
+  color: var(--muted);
 }
 .score h2,
 .score p {
@@ -47,7 +47,7 @@
   margin: 8px 0 0;
 }
 .card dt {
-  color: #64748b;
+  color: var(--muted);
 }
 .card dd {
   margin: 0;
@@ -56,7 +56,7 @@
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  background: #f1f4f9;
+  background: var(--surface-2);
   padding: 2px 8px;
 }
 .history {
@@ -68,12 +68,12 @@
   grid-template-columns: 1fr auto auto;
   gap: 12px;
   padding: 8px;
-  border-bottom: 1px solid #d8deea;
+  border-bottom: 1px solid var(--border);
   text-decoration: none;
   color: inherit;
 }
 .history a[aria-current] {
-  background: #e8edfb;
+  background: var(--surface-2);
 }
 @media (max-width: 500px) {
   .card dl {

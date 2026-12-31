@@ -89,12 +89,77 @@ async function page(render) {
         >`,
     )
     .join('');
-  $('nav').innerHTML = /* HTML */ `<a class="brand" href="index.html"
-      ><span class="brand-logo">C</span>CodeSkill C++</a
-    >
-    <div class="menu">
-      ${links}${u ? '<button class="btn" id="out">Đăng xuất</button>' : ''}
-    </div>`;
+  const studentNav = role === 'student'
+    ? /* HTML */ `
+      <a class="brand" href="index.html"
+        ><span class="brand-logo">C</span>CodeSkill C++</a
+      >
+      <div class="menu">
+        <a class="btn" href="student-problem-list.html"
+          ${here === 'student-problem-list.html' ? ' aria-current="page"' : ''}
+          >Danh sách bài tập</a
+        >
+        <a class="btn" href="student-test-result.html"
+          ${here === 'student-test-result.html' ? ' aria-current="page"' : ''}
+          >Điểm / Kết quả test</a
+        >
+        <a class="btn" href="student-dashboard.html"
+          ${here === 'student-dashboard.html' ? ' aria-current="page"' : ''}
+          >Bảng điều khiển sinh viên</a
+        >
+        <div class="dropdown other-dropdown">
+          <button type="button" class="btn dropdown-toggle${['student-code-editor.html', 'student-code-explain.html', 'student-program-quiz.html', 'chat.html'].includes(here) ? ' is-active' : ''}"
+            data-dropdown-toggle="other-menu" aria-expanded="false"
+            ${['student-code-editor.html', 'student-code-explain.html', 'student-program-quiz.html', 'chat.html'].includes(here) ? ' aria-current="page"' : ''}
+            >Khác ▾</button
+          >
+          <div id="other-menu" class="dropdown-menu" data-dropdown-menu hidden>
+            <a href="student-code-editor.html"
+              ${here === 'student-code-editor.html' ? ' aria-current="page"' : ''}
+              >Sandbox</a
+            >
+            <a href="student-code-explain.html"
+              ${here === 'student-code-explain.html' ? ' aria-current="page"' : ''}
+              >Giải thích code</a
+            >
+            <a href="student-program-quiz.html"
+              ${here === 'student-program-quiz.html' ? ' aria-current="page"' : ''}
+              >Trắc nghiệm</a
+            >
+            <a href="chat.html"
+              ${here === 'chat.html' ? ' aria-current="page"' : ''}
+              >Trò chuyện</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="student-status dropdown">
+        <button type="button" class="student-status-toggle"
+          data-dropdown-toggle="student-status-menu" aria-expanded="false">
+          <span class="student-avatar">${esc(u.name.charAt(0).toUpperCase())}</span>
+          <span class="student-status-copy">
+            <strong>${esc(u.name)}</strong>
+            <small>SINH VIÊN</small>
+          </span>
+          <span class="student-status-chevron">▾</span>
+        </button>
+        <div id="student-status-menu" class="dropdown-menu status-menu"
+          data-dropdown-menu hidden>
+          <a href="settings.html"
+            ${here === 'settings.html' ? ' aria-current="page"' : ''}
+            >Cài đặt</a
+          >
+          <button type="button" id="out" class="dropdown-item logout">Đăng xuất</button>
+        </div>
+      </div>`
+    : /* HTML */ `
+      <a class="brand" href="index.html"
+        ><span class="brand-logo">C</span>CodeSkill C++</a
+      >
+      <div class="menu">
+        ${links}${u ? '<button type="button" class="btn" id="out">Đăng xuất</button>' : ''}
+      </div>`;
+  $('nav').innerHTML = studentNav;
   if (u)
     $('#out').onclick = () => {
       localStorage.removeItem('me');

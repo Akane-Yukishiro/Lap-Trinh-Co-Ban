@@ -9,10 +9,10 @@ body.overview > main {
 .intro {
   max-width: 640px;
   margin-top: 0;
-  color: #55627a;
+  color: var(--text-secondary);
 }
 .intro a {
-  color: #253a6b;
+  color: var(--accent);
   font-weight: 600;
 }
 .parts {
@@ -26,18 +26,18 @@ body.overview > main {
   display: flex;
   flex-direction: column;
   padding: 20px;
-  border: 1px solid #dfe3ea;
-  border-radius: 14px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
 }
 .num {
   width: 36px;
   height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  background: #253a6b;
-  color: #fff;
+  border-radius: 2px;
+  background: var(--surface-2);
+  color: var(--text);
   font-weight: 700;
 }
 .parts h2 {
@@ -47,11 +47,11 @@ body.overview > main {
 .parts p {
   flex: 1;
   margin: 0 0 12px;
-  color: #55627a;
+  color: var(--text-secondary);
   font-size: 15px;
 }
 .parts small {
-  color: #253a6b;
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -63,8 +63,8 @@ body.overview > main {
   margin: 4px 0 10px;
   padding: 8px 10px;
   overflow-x: auto;
-  border-radius: 8px;
-  background: #f4f6fa;
+  border-radius: 2px;
+  background: var(--surface-2);
   white-space: pre-wrap;
 }
 
@@ -78,9 +78,9 @@ body.overview > main {
 .feedback form,
 .feedback li {
   padding: 20px;
-  border: 1px solid #dfe3ea;
-  border-radius: 14px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
 }
 .feedback label {
   display: block;
@@ -99,16 +99,16 @@ body.overview > main {
   box-sizing: border-box;
   margin: 4px 0 0;
   padding: 10px;
-  border: 1px solid #cfd6e4;
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
   font: inherit;
 }
 .feedback button {
   padding: 10px 18px;
   border: 0;
-  border-radius: 10px;
-  background: #253a6b;
-  color: #fff;
+  border-radius: 2px;
+  background: var(--surface-2);
+  color: var(--text);
   font-weight: 600;
   cursor: pointer;
 }
@@ -129,11 +129,11 @@ body.overview > main {
   white-space: pre-wrap;
 }
 .feedback li small {
-  color: #55627a;
+  color: var(--text-secondary);
   margin-right: 12px;
 }
 .feedback li button {
   padding: 4px 10px;
-  background: #eef1f8;
-  color: #253a6b;
+  background: var(--surface-2);
+  color: var(--accent);
 }

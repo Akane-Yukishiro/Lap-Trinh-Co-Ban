@@ -4,8 +4,8 @@
 body.admin {
   margin: 0;
   padding: 0;
-  background: #05080f;
-  color: #fff;
+  background: var(--surface);
+  color: var(--text);
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
 body.admin > header,
@@ -28,8 +28,8 @@ body.admin > main {
   align-items: center;
   padding: 10px 14px;
   margin-bottom: 24px;
-  background: #0f1b33;
-  border-radius: 6px;
+  background: var(--surface);
+  border-radius: 2px;
   overflow-wrap: anywhere;
 }
 .avatar {
@@ -38,8 +38,8 @@ body.admin > main {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #fff;
-  color: #555;
+  background: var(--surface);
+  color: var(--text);
   font-size: 32px;
 }
 .side a,
@@ -52,9 +52,9 @@ body.admin > main {
   padding: 10px 16px;
   border: 0;
   border-left: 3px solid transparent;
-  border-radius: 6px;
+  border-radius: 2px;
   background: none;
-  color: #fff;
+  color: var(--text);
   text-decoration: none;
   text-align: left;
   cursor: pointer;
@@ -62,10 +62,10 @@ body.admin > main {
 .side a:hover,
 .side button:hover,
 .side a[aria-current] {
-  background: #172a50;
+  background: var(--surface);
 }
 .side a[aria-current] {
-  border-left-color: #3b82f6;
+  border-left-color: var(--accent);
 }
 
 /* Ô tìm kiếm và tiêu đề */
@@ -77,11 +77,11 @@ body.admin > main {
   box-sizing: border-box;
   margin: 0;
   padding: 9px 20px;
-  border: 1px solid #24365c;
-  border-bottom: 2px solid #3b82f6;
-  border-radius: 20px;
-  background: #0f1b33;
-  color: #fff;
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--accent);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
 }
 .content-admin h2 {
   font-size: 34px;
@@ -91,8 +91,8 @@ body.admin > main {
 /* Thẻ và từng dòng cài đặt */
 .panel {
   margin-bottom: 12px;
-  background: #0f1b33;
-  border-radius: 8px;
+  background: var(--surface);
+  border-radius: 2px;
   overflow: hidden;
 }
 .panel h3 {
@@ -102,7 +102,7 @@ body.admin > main {
 .panel > p {
   margin: 0;
   padding: 0 28px 24px;
-  color: #c7d6f5;
+  color: var(--text);
 }
 .item {
   display: flex;
@@ -110,8 +110,8 @@ body.admin > main {
   gap: 20px;
   min-height: 54px;
   padding: 14px 28px;
-  border-top: 1px solid #05080f;
-  color: #fff;
+  border-top: 1px solid var(--border);
+  color: var(--text);
   text-decoration: none;
 }
 .item[hidden] {
@@ -123,10 +123,10 @@ body.admin > main {
 }
 .item small {
   display: block;
-  color: #c7d6f5;
+  color: var(--text);
 }
 a.item:hover {
-  background: #172a50;
+  background: var(--surface);
 }
 
 /* Công tắc bật/tắt */
@@ -136,14 +136,14 @@ a.item:hover {
   height: 24px;
   margin: 0;
   padding: 0;
-  border: 1px solid #999;
-  border-radius: 20px;
-  background: radial-gradient(circle at 12px 50%, #ccc 7px, transparent 8px);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: radial-gradient(circle at 12px 50%, var(--muted) 7px, transparent 8px);
   cursor: pointer;
 }
 .item input[type='checkbox']:checked {
-  border-color: #3b82f6;
-  background: radial-gradient(circle at 34px 50%, #000 7px, #3b82f6 8px);
+  border-color: var(--accent);
+  background: radial-gradient(circle at 34px 50%, var(--bg) 7px, var(--accent) 8px);
 }
 .item input:disabled {
   opacity: 0.5;
@@ -160,7 +160,7 @@ a.item:hover {
 /* ===== CHỐNG CHỚP KHI CHUYỂN MỤC ===== */
 /* Nền tối ngay từ đầu, giữ chỗ thanh cuộn để trang không bị giật ngang */
 html {
-  background: #05080f;
+  background: var(--surface);
   color-scheme: dark;
   scrollbar-gutter: stable;
 }
