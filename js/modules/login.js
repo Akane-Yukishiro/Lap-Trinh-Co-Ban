@@ -27,15 +27,16 @@ page((db, m) => {
     if (!u) return (msg.textContent = 'Sai thông tin hoặc tài khoản bị khóa.');
     localStorage.removeItem('me');
     sessionStorage.removeItem('me');
+    const role = u.role === 'GIÁO VIÊN' ? 'teacher' : u.role;
     (keep ? localStorage : sessionStorage).setItem(
       'me',
-      JSON.stringify({ id: u.id, name: u.name, role: u.role }),
+      JSON.stringify({ id: u.id, name: u.name, role }),
     );
     location.href =
       {
         student: 'student-problem-list',
         teacher: 'teacher-dashboard',
         admin: 'admin-dashboard',
-      }[u.role] + '.html';
+      }[role] + '.html';
   };
 });
