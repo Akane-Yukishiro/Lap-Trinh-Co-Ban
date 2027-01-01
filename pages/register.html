@@ -22,8 +22,15 @@
         <a class="close" href="visitor-problem-overview.html" aria-label="Đóng">×</a>
         <div class="logo" aria-hidden="true">C</div>
         <h1>Chào mừng bạn đến với CodeSkill C++</h1>
-        <p>Tạo tài khoản miễn phí để luyện lập trình C++</p>
+        <p id="register-description">Tạo tài khoản miễn phí để luyện lập trình C++</p>
+        <div class="role-tabs" role="tablist" aria-label="Chọn vai trò đăng ký">
+          <button type="button" class="role-tab" data-role="student"
+            aria-selected="true" role="tab">Sinh viên</button>
+          <button type="button" class="role-tab" data-role="teacher"
+            aria-selected="false" role="tab">Giáo viên</button>
+        </div>
         <form>
+          <input type="hidden" name="role" id="register-role" value="student" />
           <input
             name="email"
             type="email"
@@ -31,6 +38,17 @@
             placeholder="Nhập email của bạn"
             aria-label="Email"
           />
+          <div id="teacher-code-wrap" hidden>
+            <label for="teacher-code">Mã giảng viên / Bộ môn (không bắt buộc)</label>
+            <input
+              id="teacher-code"
+              name="teacherCode"
+              type="text"
+              maxlength="80"
+              placeholder="Ví dụ: CNTT hoặc GV-001"
+              aria-label="Mã giảng viên hoặc bộ môn"
+            />
+          </div>
           <div class="pass">
             <input
               id="password"
@@ -47,7 +65,7 @@
           <small>Sử dụng ít nhất 8 ký tự, gồm chữ cái, số và ký hiệu</small>
           <label for="birth">Ngày sinh</label>
           <input id="birth" name="birth" type="date" required />
-          <button class="primary">Tiếp tục</button>
+          <button class="primary">Tiếp tục ↗</button>
           <p class="bad" role="alert"></p>
         </form>
         <p class="or">HOẶC</p>
