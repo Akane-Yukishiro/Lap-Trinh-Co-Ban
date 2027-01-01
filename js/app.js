@@ -89,31 +89,36 @@ async function page(render) {
         >`,
     )
     .join('');
+  const lectureLink = /* HTML */ `<a class="btn lecture-link"
+      href="lectures.html"
+      ${here === 'lectures.html' || here === 'lecture-detail.html' ? ' aria-current="page"' : ''}
+      >Bài giảng</a>`;
   const studentNav = role === 'student'
     ? /* HTML */ `
       <a class="brand" href="index.html"
         ><span class="brand-logo">C</span>CodeSkill C++</a
       >
       <div class="menu">
+        ${lectureLink}
         <a class="btn" href="student-problem-list.html"
           ${here === 'student-problem-list.html' ? ' aria-current="page"' : ''}
           >Danh sách bài tập</a
-        >
-        <a class="btn" href="student-test-result.html"
-          ${here === 'student-test-result.html' ? ' aria-current="page"' : ''}
-          >Điểm / Kết quả test</a
         >
         <a class="btn" href="student-dashboard.html"
           ${here === 'student-dashboard.html' ? ' aria-current="page"' : ''}
           >Bảng điều khiển sinh viên</a
         >
         <div class="dropdown other-dropdown">
-          <button type="button" class="btn dropdown-toggle${['student-code-editor.html', 'student-code-explain.html', 'student-program-quiz.html', 'chat.html'].includes(here) ? ' is-active' : ''}"
+          <button type="button" class="btn dropdown-toggle${['student-test-result.html', 'student-code-editor.html', 'student-code-explain.html', 'student-program-quiz.html', 'chat.html', 'achievements.html'].includes(here) ? ' is-active' : ''}"
             data-dropdown-toggle="other-menu" aria-expanded="false"
-            ${['student-code-editor.html', 'student-code-explain.html', 'student-program-quiz.html', 'chat.html'].includes(here) ? ' aria-current="page"' : ''}
+            ${['student-test-result.html', 'student-code-editor.html', 'student-code-explain.html', 'student-program-quiz.html', 'chat.html', 'achievements.html'].includes(here) ? ' aria-current="page"' : ''}
             >Khác ▾</button
           >
           <div id="other-menu" class="dropdown-menu" data-dropdown-menu hidden>
+            <a href="student-test-result.html"
+              ${here === 'student-test-result.html' ? ' aria-current="page"' : ''}
+              >Điểm / Kết quả test</a
+            >
             <a href="student-code-editor.html"
               ${here === 'student-code-editor.html' ? ' aria-current="page"' : ''}
               >Sandbox</a
@@ -130,13 +135,20 @@ async function page(render) {
               ${here === 'chat.html' ? ' aria-current="page"' : ''}
               >Trò chuyện</a
             >
+            <a href="achievements.html"
+              ${here === 'achievements.html' ? ' aria-current="page"' : ''}
+              >Thành tựu</a
+            >
           </div>
         </div>
       </div>
       <div class="student-status dropdown">
         <button type="button" class="student-status-toggle"
           data-dropdown-toggle="student-status-menu" aria-expanded="false">
-          <span class="student-avatar">${esc(u.name.charAt(0).toUpperCase())}</span>
+          <span class="student-avatar">
+            <img src="${localStorage.getItem('avatar-' + u.id) || '../img/mascot.jpg'}"
+              alt="Ảnh đại diện ${esc(u.name)}" />
+          </span>
           <span class="student-status-copy">
             <strong>${esc(u.name)}</strong>
             <small>SINH VIÊN</small>
@@ -145,6 +157,10 @@ async function page(render) {
         </button>
         <div id="student-status-menu" class="dropdown-menu status-menu"
           data-dropdown-menu hidden>
+          <a href="profile.html"
+            ${here === 'profile.html' ? ' aria-current="page"' : ''}
+            >Hồ sơ cá nhân</a
+          >
           <a href="settings.html"
             ${here === 'settings.html' ? ' aria-current="page"' : ''}
             >Cài đặt</a
@@ -157,7 +173,7 @@ async function page(render) {
         ><span class="brand-logo">C</span>CodeSkill C++</a
       >
       <div class="menu">
-        ${links}${u ? '<button type="button" class="btn" id="out">Đăng xuất</button>' : ''}
+        ${lectureLink}${links}${u ? '<button type="button" class="btn" id="out">Đăng xuất</button>' : ''}
       </div>`;
   $('nav').innerHTML = studentNav;
   if (u)
