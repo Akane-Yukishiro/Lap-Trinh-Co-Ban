@@ -6,14 +6,6 @@
   css.href = '../css/buddy.css';
   document.head.appendChild(css);
 
-  // Avatar trên menu: bấm để mở toàn bộ hồ sơ
-  const a = document.createElement('a');
-  a.className = 'me-ava';
-  a.href = 'profile.html';
-  a.title = 'Mở hồ sơ của ' + u.name;
-  a.innerHTML = `<img alt="Hồ sơ" src="${localStorage.getItem('avatar-' + u.id) || '../img/mascot.jpg'}">`;
-  $('nav .menu')?.prepend(a);
-
   const box = document.createElement('div');
   box.className = 'buddy';
   box.innerHTML = `<div class="buddy-say" role="status" hidden><p></p><div></div></div>
@@ -53,11 +45,11 @@
       '💻 "Sandbox": viết C++, chạy thử rồi nộp bài.',
       '✅ "Kết quả test": xem điểm và sửa lại nếu cần.',
       '⚔️ "Trắc nghiệm": trả lời đúng để đánh boss.',
-      'Bấm ảnh đại diện trên menu để xem hồ sơ và đổi avatar nhé!',
+      'Bấm trạng thái sinh viên trên menu để xem hồ sơ và cài đặt nhé!',
     ],
     other: [
       'Meowww~~~~ Chào bạn! Dùng menu phía trên để đến từng chức năng.',
-      'Bấm ảnh đại diện trên menu để xem hồ sơ và đổi avatar nhé!',
+      'Bấm trạng thái sinh viên trên menu để xem hồ sơ và cài đặt nhé!',
     ],
   };
   const seen = 'tour-' + u.id;
