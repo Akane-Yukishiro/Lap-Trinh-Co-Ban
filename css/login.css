@@ -10,7 +10,7 @@ body.auth {
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 44px 44px;
   color: var(--text) !important;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-sans);
 }
 
 /* Header ngang 1 dòng, giống ngôn ngữ tactical của trang lỗi */
@@ -31,6 +31,35 @@ body.auth > header nav {
   gap: 28px;
   white-space: nowrap;
   padding: 10px clamp(16px, 4vw, 56px);
+}
+
+body.auth.role-guest > header nav {
+  display: flex;
+  justify-content: space-between;
+}
+
+body.auth.role-guest header .menu {
+  width: auto;
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+body.auth.role-guest header .menu a.btn-primary {
+  position: static;
+  right: auto;
+  transform: none;
+  margin-left: 0;
+  font-size: 12px !important;
+  color: var(--text-inverse) !important;
+}
+
+body.auth.role-guest header .menu a.btn-primary::after,
+body.auth.role-guest header .menu a.btn-primary:hover::after,
+body.auth.role-guest header .menu a.btn-primary[aria-current]::after {
+  content: none;
 }
 
 body.auth header .brand {
@@ -78,7 +107,7 @@ body.auth header .menu a {
   border-radius: 0;
   background: transparent;
   color: var(--text-secondary);
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 650;
   line-height: 1;
@@ -238,7 +267,7 @@ body.auth > main {
   display: block;
   margin-bottom: 14px;
   color: var(--accent);
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -247,7 +276,7 @@ body.auth > main {
 .auth-box h1 {
   margin: 0 0 8px;
   color: var(--text);
-  font-family: "Barlow Condensed", "Rajdhani", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(30px, 5vw, 42px);
   font-weight: 800;
   line-height: 0.95;
@@ -258,7 +287,7 @@ body.auth > main {
 .sub {
   margin: 0 0 24px;
   color: var(--text-secondary);
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.7;
 }
@@ -282,7 +311,7 @@ body.auth > main {
   border-radius: 0;
   background: var(--surface-2) !important;
   color: var(--text) !important;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -320,7 +349,7 @@ body.auth > main {
   display: block;
   margin-bottom: 7px;
   color: var(--text-secondary);
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -335,7 +364,7 @@ body.auth > main {
   border-radius: 0;
   background: var(--surface-2) !important;
   color: var(--text) !important;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-sans);
   font-size: 14px;
   caret-color: var(--accent);
 }
@@ -359,7 +388,7 @@ body.auth > main {
 .row a,
 .signup a {
   color: var(--accent);
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
@@ -444,7 +473,7 @@ body.auth > main {
 
 .auth button.submit::after {
   content: " ↗";
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-mono);
   font-size: 0.85em;
 }
 
@@ -452,7 +481,7 @@ body.auth > main {
   min-height: 1.5em;
   margin: 8px 0 0;
   color: var(--error) !important;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
 }
 
