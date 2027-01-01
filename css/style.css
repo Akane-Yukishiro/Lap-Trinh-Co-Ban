@@ -387,13 +387,18 @@ body.role-student > header .menu {
   flex: 1;
   justify-content: center;
   flex-wrap: nowrap;
-  gap: 5px;
+  gap: 3px;
 }
 
 body.role-student > header .menu .btn {
-  padding-inline: 10px;
-  font-size: 11px;
+  padding-inline: 7px;
+  font-size: 10px;
   white-space: nowrap;
+}
+
+body.role-student > header .menu .lecture-link {
+  padding-inline: 7px;
+  font-size: 10px;
 }
 
 .dropdown {
@@ -447,8 +452,17 @@ body.role-student > header .menu .btn {
 }
 
 .other-dropdown .dropdown-menu {
-  left: 0;
-  right: auto;
+  top: 100%;
+  left: auto;
+  right: 0;
+  width: 200px;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.other-dropdown .dropdown-menu[hidden] {
+  display: none;
 }
 
 .student-status {
@@ -479,6 +493,13 @@ body.role-student > header .menu .btn {
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 800;
+}
+
+.student-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
 }
 
 .student-status-copy {
