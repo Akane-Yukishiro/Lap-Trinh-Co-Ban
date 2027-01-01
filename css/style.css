@@ -351,6 +351,42 @@ header .menu a.btn-primary[aria-current]::after {
   color: var(--text-inverse);
 }
 
+header .menu a.guest-register {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: none;
+  margin: 0;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent) !important;
+  color: var(--text-inverse) !important;
+  font-size: 12px !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%
+  );
+}
+
+header .menu a.guest-register::before,
+header .menu a.guest-register::after {
+  content: none;
+}
+
+header .menu a.guest-register:hover,
+header .menu a.guest-register[aria-current] {
+  background: var(--accent-hover) !important;
+  color: var(--text-inverse) !important;
+}
+
 header .brand-logo,
 .topbar .brand-logo,
 .navbar .brand-logo {

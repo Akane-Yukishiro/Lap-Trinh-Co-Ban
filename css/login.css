@@ -47,12 +47,52 @@ body.auth.role-guest header .menu {
   gap: 8px;
 }
 
+body.auth.role-guest header .guest-menu {
+  display: none;
+}
+
 body.auth.role-guest header .menu a.btn-primary {
   position: static;
   right: auto;
   transform: none;
   margin-left: 0;
   font-size: 12px !important;
+  color: var(--text-inverse) !important;
+}
+
+body.auth.role-guest header .menu a.guest-register {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: none;
+  margin: 0;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent) !important;
+  color: var(--text-inverse) !important;
+  font-size: 12px !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%
+  );
+}
+
+body.auth.role-guest header .menu a.guest-register::before,
+body.auth.role-guest header .menu a.guest-register::after {
+  content: none;
+}
+
+body.auth.role-guest header .menu a.guest-register:hover,
+body.auth.role-guest header .menu a.guest-register[aria-current] {
+  background: var(--accent-hover) !important;
   color: var(--text-inverse) !important;
 }
 

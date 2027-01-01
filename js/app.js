@@ -179,11 +179,11 @@ async function page(render) {
         ><span class="brand-logo">C</span>CodeSkill C++</a
       >
       <div class="menu guest-menu">
-        <a class="btn btn-primary" href="login.html"
+        <a class="btn btn-primary guest-login" href="login.html"
           ${here === 'login.html' ? ' aria-current="page"' : ''}
           >Đăng nhập</a
         >
-        <a class="btn" href="register.html"
+        <a class="btn guest-register" href="register.html"
           ${here === 'register.html' ? ' aria-current="page"' : ''}
           >Đăng ký</a
         >
