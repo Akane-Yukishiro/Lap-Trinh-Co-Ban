@@ -21,6 +21,8 @@ main.chat-page { max-width: 1200px; margin: 12px auto; padding: 0 12px; }
 .msg-side h2 { margin: 4px 4px 12px; }
 .msg-side #find { width: 100%; box-sizing: border-box; }
 #create { display: flex; gap: 8px; }
+#create-class { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#create-class input { flex: 1; min-width: 180px; }
 #rooms button { display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 0; padding: 8px; border-radius: 2px; background: none; color: var(--text); text-align: left; }
 #rooms button:hover { background: var(--surface-2); }
 #rooms button[aria-pressed='true'] { background: var(--accent-soft); }
@@ -33,6 +35,15 @@ main.chat-page { max-width: 1200px; margin: 12px auto; padding: 0 12px; }
 /* Cột phải: tiêu đề, tin nhắn, ô nhập */
 .msg-main { display: flex; flex-direction: column; min-height: 0; }
 .msg-main h3 { margin: 0; padding: 16px; border-bottom: 1px solid var(--border); }
+.chat-members {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
 #log { flex: 1; overflow: auto; padding: 16px; }
 .bubble-row { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 8px; }
 .bubble-row .ava { flex-basis: 30px; height: 30px; font-size: 13px; }
@@ -43,6 +54,28 @@ main.chat-page { max-width: 1200px; margin: 12px auto; padding: 0 12px; }
 .mine .bubble { max-width: 70%; background: var(--accent); color: var(--text); }
 #send { display: flex; gap: 8px; padding: 12px; }
 #send button { background: none; color: var(--accent); font-size: 22px; }
+.chat-empty {
+  max-width: 560px;
+  margin: 48px auto;
+  padding: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  text-align: center;
+}
+.chat-empty h2 { color: var(--accent); }
+.chat-empty a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
 
 /* Màn hình hẹp: xếp dọc */
 @media (max-width: 700px) {
