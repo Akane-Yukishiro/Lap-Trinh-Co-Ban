@@ -41,6 +41,8 @@
   --error-soft: rgba(255, 95, 103, 0.12);
   --shadow-card: rgba(0, 0, 0, 0.16);
   --shadow-dropdown: rgba(0, 0, 0, 0.42);
+  --teacher-bg: #0f110f;
+  --teacher-sidebar: #181a18;
   --role-gradient: linear-gradient(135deg, #070a08, #10170c);
   --hero-gradient: linear-gradient(135deg, #070a08, #10170c);
   --cover-gradient: linear-gradient(135deg, #10170c, #1b2415);
@@ -113,6 +115,8 @@
   --error-soft: rgba(185, 28, 28, 0.09);
   --shadow-card: rgba(17, 24, 39, 0.08);
   --shadow-dropdown: rgba(17, 24, 39, 0.12);
+  --teacher-bg: #f2f4f0;
+  --teacher-sidebar: #ffffff;
   --role-gradient: linear-gradient(135deg, #e8f5ef, #dcebe5);
   --hero-gradient: linear-gradient(135deg, #eef7f3, #dcebe5);
   --cover-gradient: linear-gradient(135deg, #dcebe5, #c8ded5);
@@ -941,6 +945,220 @@ body.role-teacher:not(.ide):not(.dash) > h1 {
 body.role-teacher > main.home {
   max-width: none;
   padding: 0;
+}
+
+body.role-teacher > header {
+  position: fixed;
+  top: 0;
+  left: 260px;
+  width: calc(100% - 260px);
+  height: 70px;
+  margin-left: 0;
+  z-index: 1100;
+  border-top: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+body.role-teacher {
+  background: var(--teacher-bg) !important;
+}
+
+body.role-teacher > header nav {
+  max-width: none;
+  min-height: 70px;
+  justify-content: flex-start;
+  padding-inline: 24px;
+}
+
+body.role-teacher > header .brand {
+  font-size: 0 !important;
+}
+
+body.role-teacher > header .brand::after {
+  content: "CODESkill C++";
+  color: var(--text);
+  font-size: 20px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+body.role-teacher > header .menu {
+  display: none;
+}
+
+body.role-teacher > main {
+  width: calc(100% - 260px);
+  max-width: none;
+  margin: 0 0 0 260px;
+  padding: 94px 24px 24px;
+  box-sizing: border-box;
+}
+
+body.role-teacher > main.chat-page {
+  width: calc(100% - 260px);
+  max-width: none;
+  margin: 0 0 0 260px;
+  padding: 94px 24px 24px;
+}
+
+.teacher-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1200;
+  width: 260px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px 16px;
+  border-right: 1px solid var(--border);
+  background: var(--teacher-sidebar);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.teacher-profile {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 10px 20px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.teacher-profile img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--surface-2);
+}
+
+.teacher-profile strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teacher-profile small {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.teacher-sidebar nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 14px;
+}
+
+.teacher-sidebar nav a,
+.teacher-logout {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.teacher-sidebar nav a:hover,
+.teacher-sidebar nav a[aria-current='page'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.teacher-logout {
+  margin-top: auto;
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--error);
+  cursor: pointer;
+}
+
+.teacher-logout:hover {
+  border-color: var(--error);
+  background: var(--error-soft);
+}
+
+.teacher-chat-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  body.role-teacher > header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  body.role-teacher > main,
+  body.role-teacher > main.chat-page {
+    width: 100%;
+    margin: 0;
+    padding: 94px 16px 330px;
+  }
+
+  .teacher-sidebar {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    max-height: 310px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    border-right: 0;
+  }
+
+  .teacher-profile {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 10px;
+    text-align: left;
+  }
+
+  .teacher-profile img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .teacher-sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding-top: 10px;
+  }
+
+  .teacher-logout {
+    margin-top: 0;
+  }
 }
 
 .hero {
