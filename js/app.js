@@ -3,7 +3,12 @@
 // ===== TIỆN ÍCH: $ chọn phần tử, esc chống chèn HTML, me lấy người đang đăng nhập, save lưu dữ liệu =====
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const me = () => JSON.parse(sessionStorage.getItem('me') || localStorage.getItem('me'));
+const me = () => {
+  const raw = sessionStorage.getItem('me') || localStorage.getItem('me');
+  const value = raw ? JSON.parse(raw) : null;
+  if (value?.role === 'GIÁO VIÊN') value.role = 'teacher';
+  return value;
+};
 const save = (db) => localStorage.setItem('db', JSON.stringify(db));
 // ===== DỮ LIỆU: đọc từ LocalStorage, lần đầu (hoặc bản cũ) thì nạp db.json =====
 async function getDB() {
@@ -93,7 +98,7 @@ async function page(render) {
       href="lectures.html"
       ${here === 'lectures.html' || here === 'lecture-detail.html' ? ' aria-current="page"' : ''}
       >Bài giảng</a>`;
-  const studentNav = role === 'student'
+  const navHtml = role === 'student'
     ? /* HTML */ `
       <a class="brand" href="index.html"
         ><span class="brand-logo">C</span>CodeSkill C++</a
@@ -183,14 +188,63 @@ async function page(render) {
           >Đăng ký</a
         >
       </div>`
-      : /* HTML */ `
+      : role === 'teacher'
+        ? /* HTML */ `
+      <a class="brand" href="index.html"
+        ><span class="brand-logo">C</span>CodeSkill C++</a
+      >`
+        : /* HTML */ `
       <a class="brand" href="index.html"
         ><span class="brand-logo">C</span>CodeSkill C++</a
       >
       <div class="menu">
-        ${lectureLink}${links}${u ? '<button type="button" class="btn" id="out">Đăng xuất</button>' : ''}
+        ${links}${u ? '<button type="button" class="btn" id="out">Đăng xuất</button>' : ''}
       </div>`;
-  $('nav').innerHTML = studentNav;
+  $('nav').innerHTML = navHtml;
+  if (role === 'teacher') {
+    const dbNow = JSON.parse(localStorage.getItem('db') || 'null');
+    const hasClass = dbNow?.classes?.some((c) => c.teacherId === u.id);
+    const sidebar = document.createElement('aside');
+    sidebar.className = 'teacher-sidebar';
+    sidebar.innerHTML = /* HTML */ `
+      <div class="teacher-profile">
+        <img src="${localStorage.getItem('avatar-' + u.id) || '../img/mascot.jpg'}"
+          alt="Ảnh đại diện ${esc(u.name)}" />
+        <strong>${esc(u.name)}</strong>
+        <small>GIÁO VIÊN</small>
+      </div>
+      <nav aria-label="Điều hướng giáo viên">
+        <a href="teacher-dashboard.html"
+          ${here === 'teacher-dashboard.html' ? ' aria-current="page"' : ''}
+          >Bảng điều khiển GV</a>
+        <a href="teacher-problem-manage.html"
+          ${here === 'teacher-problem-manage.html' ? ' aria-current="page"' : ''}
+          >Quản lý bài tập</a>
+        <a href="teacher-test-case-build.html"
+          ${here === 'teacher-test-case-build.html' ? ' aria-current="page"' : ''}
+          >Cấu hình bộ test</a>
+        <a href="teacher-grading.html"
+          ${here === 'teacher-grading.html' ? ' aria-current="page"' : ''}
+          >Chấm bài</a>
+        <a href="teacher-analysis.html"
+          ${here === 'teacher-analysis.html' ? ' aria-current="page"' : ''}
+          >Phân tích năng lực</a>
+        <a href="teacher-classes.html"
+          ${here === 'teacher-classes.html' ? ' aria-current="page"' : ''}
+          >Quản lý lớp</a>
+        ${
+          hasClass
+            ? `<a href="chat.html"
+                ${here === 'chat.html' ? ' aria-current="page"' : ''}
+                >Trò chuyện</a>`
+            : `<a class="teacher-chat-disabled" href="chat.html"
+                aria-disabled="true" title="Cần tạo lớp học để sử dụng Trò chuyện"
+                >Trò chuyện</a>`
+        }
+        <button type="button" id="out" class="teacher-logout">Đăng xuất</button>
+      </nav>`;
+    document.body.appendChild(sidebar);
+  }
   if (u)
     $('#out').onclick = () => {
       localStorage.removeItem('me');
@@ -203,7 +257,7 @@ async function page(render) {
     sc.onload = () => Streak(u.id);
     document.body.appendChild(sc);
   }
-  if (u) {
+  if (u && role !== 'teacher') {
     const sc = document.createElement('script');
     sc.src = '../js/buddy.js';
     document.body.appendChild(sc);
