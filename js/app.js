@@ -168,7 +168,22 @@ async function page(render) {
           <button type="button" id="out" class="dropdown-item logout">Đăng xuất</button>
         </div>
       </div>`
-    : /* HTML */ `
+    : role === 'guest'
+      ? /* HTML */ `
+      <a class="brand" href="index.html"
+        ><span class="brand-logo">C</span>CodeSkill C++</a
+      >
+      <div class="menu guest-menu">
+        <a class="btn btn-primary" href="login.html"
+          ${here === 'login.html' ? ' aria-current="page"' : ''}
+          >Đăng nhập</a
+        >
+        <a class="btn" href="register.html"
+          ${here === 'register.html' ? ' aria-current="page"' : ''}
+          >Đăng ký</a
+        >
+      </div>`
+      : /* HTML */ `
       <a class="brand" href="index.html"
         ><span class="brand-logo">C</span>CodeSkill C++</a
       >
