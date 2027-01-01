@@ -1,14 +1,26 @@
 // ========== JS: Trang chủ ==========
 page((db, m) => {
   const user = me();
+  if (user?.role === 'teacher') {
+    location.replace('teacher-dashboard.html');
+    return;
+  }
+  if (user?.role === 'admin') {
+    location.replace('admin-dashboard.html');
+    return;
+  }
   const student = user?.role === 'student';
   const description = student
     ? 'Chào mừng trở lại! Chọn giáo trình để học lý thuyết hoặc vào danh sách bài tập để thực hành ngay.'
-    : 'Lộ trình luyện C++ gồm 12 chủ đề với 24 bài tập, đi từ chương trình đầu tiên đến lập trình hướng đối tượng và vector. Đăng ký miễn phí để lưu tiến độ học tập và bắt đầu làm bài.';
+    : user
+      ? 'Chào mừng trở lại! Hãy tiếp tục sử dụng hệ thống CodeSkill C++.'
+      : 'Lộ trình luyện C++ gồm 12 chủ đề với 24 bài tập, đi từ chương trình đầu tiên đến lập trình hướng đối tượng và vector. Đăng ký miễn phí để lưu tiến độ học tập và bắt đầu làm bài.';
   const actions = student
     ? /* HTML */ `<a class="index-primary" href="lectures.html">Vào bài giảng →</a>
         <a class="index-secondary" href="student-problem-list.html">Danh sách bài tập</a>`
-    : /* HTML */ `<a class="index-primary" href="register.html">Đăng ký ngay →</a>
+    : user
+      ? ''
+      : /* HTML */ `<a class="index-primary" href="register.html">Đăng ký ngay →</a>
         <a class="index-login" href="login.html">Đăng nhập</a>`;
   const art = /* HTML */ `
     <svg class="index-computer" viewBox="0 0 620 470" role="img" aria-label="Máy tính retro C++">
