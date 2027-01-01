@@ -6,10 +6,19 @@ page((db, m) => {
   const name = (d, id) => d.users.find((x) => x.id === id)?.name || 'Ẩn danh';
   let room = null; // null = kênh chung
 
+  // Ảnh đại diện lấy từ hồ sơ (cùng khoá với trang Hồ sơ), chưa đổi thì là mèo mặc định
+  const photo = (id) => localStorage.getItem('avatar-' + id) || '../img/mascot.jpg';
+  const userAva = (id) => `<img class="ava" alt="" src="${photo(id)}">`;
+  document.body.classList.add('chat-full');
+
   // Khung 2 cột: danh sách đoạn chat bên trái, nội dung bên phải
   m.innerHTML = /* HTML */ `<div class="msg">
     <aside class="msg-side">
-      <h2>Đoạn chat</h2>
+      <div class="msg-head">
+        <a class="me-ava" href="profile.html" title="Mở hồ sơ"><img alt="Hồ sơ" src="${photo(u.id)}"></a>
+        <h2>Đoạn chat</h2>
+        <a class="msg-exit" href="${u.role === 'teacher' ? 'teacher' : 'student'}-dashboard.html">✕ Thoát</a>
+      </div>
       ${u.role === 'teacher' ? '<form id="create"><input name="n" placeholder="Tên lớp mới" required maxlength="60"><button>Tạo</button></form>' : ''}
       ${u.role === 'student' ? '<input id="find" type="search" placeholder="Tìm giảng viên theo tên, Gmail"><div id="found"></div>' : ''}
       <div id="rooms"></div>
@@ -24,7 +33,7 @@ page((db, m) => {
     </section>
   </div>`;
 
-  // Ảnh đại diện là chữ cái đầu của tên
+  // Kênh chung dùng chữ cái đầu làm ảnh
   const avatar = (text) => `<span class="ava">${esc(text.trim()[0] || '?')}</span>`;
 
   const mine = (d) =>
@@ -37,7 +46,7 @@ page((db, m) => {
       .map((c) => {
         const last = d.messages.filter((x) => x.classId === c.id).pop();
         return `<button data-room="${c.id ?? ''}" aria-pressed="${c.id === room}">
-          ${avatar(c.name)}
+          ${c.id ? userAva(c.teacherId) : avatar(c.name)}
           <span><b>${esc(c.name)}</b><small>${esc(last?.text || 'Chưa có tin nhắn')}</small></span>
         </button>`;
       })
@@ -52,7 +61,7 @@ page((db, m) => {
         .map((x) =>
           x.userId === u.id
             ? `<div class="bubble-row mine"><p class="bubble">${esc(x.text)}</p></div>`
-            : `<div class="bubble-row">${avatar(name(d, x.userId))}
+            : `<div class="bubble-row">${userAva(x.userId)}
                 <div><small>${esc(name(d, x.userId))}</small><p class="bubble">${esc(x.text)}</p></div>
               </div>`,
         )

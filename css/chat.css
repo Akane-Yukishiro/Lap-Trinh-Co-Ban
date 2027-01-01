@@ -50,3 +50,21 @@ main.chat-page { max-width: 1200px; margin: 12px auto; padding: 0 12px; }
   .msg-side { max-height: 240px; }
   .msg-main { height: 70vh; }
 }
+
+/* ===== TOÀN MÀN HÌNH ===== */
+body.chat-full { display: flex; flex-direction: column; height: 100vh; height: 100dvh; margin: 0; padding: 0; overflow: hidden; }
+body.chat-full:not(.touring) > header, body.chat-full > h1 { display: none; }
+body.chat-full > main.chat-page { flex: 1; min-height: 0; max-width: none; width: 100%; margin: 0; padding: 0; }
+body.chat-full .msg { height: 100%; min-height: 0; border: 0; border-radius: 0; }
+.msg-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.msg-head h2 { flex: 1; margin: 0; }
+.msg-exit { color: #0a7cff; text-decoration: none; }
+img.ava { width: 44px; object-fit: cover; background: #fff; }
+.bubble-row img.ava { width: 30px; }
+/* Đưa mèo lên trên để không che nút Gửi */
+body.chat-full .buddy { bottom: 80px; }
+body.chat-full .buddy-cat { width: 56px; height: 56px; }
+@media (max-width: 700px) {
+  body.chat-full .msg { grid-template-rows: minmax(0, 35%) minmax(0, 1fr); }
+  body.chat-full .msg-main { height: auto; }
+}

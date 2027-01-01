@@ -46,32 +46,76 @@
     cat.classList.add('jump');
   }
 
+  // Mỗi bước: [nút cần chỉ (CSS selector), lời hướng dẫn]
+  const link = (page) => `a[href$="${page}.html"]`;
+  const profile = ['.me-ava', 'Bấm ảnh đại diện để xem hồ sơ và đổi avatar.'];
   const STEPS = {
     student: [
-      'Meowww~~~~ Chào bạn mới! Mình là mèo dẫn đường của CodeSkill.',
-      '📚 "Danh sách bài tập": chọn một bài để bắt đầu.',
-      '💻 "Sandbox": viết C++, chạy thử rồi nộp bài.',
-      '✅ "Kết quả test": xem điểm và sửa lại nếu cần.',
-      '⚔️ "Trắc nghiệm": trả lời đúng để đánh boss.',
-      'Bấm ảnh đại diện trên menu để xem hồ sơ và đổi avatar nhé!',
+      [link('student-problem-list'), 'Danh sách bài tập: chọn một bài để bắt đầu.'],
+      [link('student-code-editor'), 'Sandbox: viết C++, chạy thử rồi nộp bài.'],
+      [link('student-test-result'), 'Kết quả test: xem điểm và sửa lại nếu cần.'],
+      [link('student-program-quiz'), 'Trắc nghiệm: trả lời đúng để đánh boss.'],
+      [link('chat'), 'Trò chuyện: nhắn với lớp và giảng viên.'],
+      profile,
     ],
-    other: [
-      'Meowww~~~~ Chào bạn! Dùng menu phía trên để đến từng chức năng.',
-      'Bấm ảnh đại diện trên menu để xem hồ sơ và đổi avatar nhé!',
+    teacher: [
+      [link('teacher-dashboard'), 'Bảng điều khiển của giảng viên.'],
+      [link('teacher-problem-manage'), 'Quản lý bài tập.'],
+      [link('teacher-classes'), 'Quản lý lớp học.'],
+      profile,
+    ],
+    admin: [
+      [link('admin-user-management'), 'Quản lý người dùng.'],
+      [link('admin-problem-config'), 'Cấu hình hệ thống.'],
     ],
   };
-  const seen = 'tour-' + u.id;
+  const steps = STEPS[u.role] || [profile];
+  const asked = 'ask-tour-' + u.id; // đã hỏi người dùng này chưa
+  const stepKey = 'tour-step'; // bước đang xem, giữ lại khi chuyển trang
+  let target;
+
+  // Bỏ hiệu ứng ở nút đang được chỉ
+  function unmark() {
+    target?.classList.remove('guide-target');
+    target = null;
+  }
+  function end() {
+    unmark();
+    touring = false;
+    sessionStorage.removeItem(stepKey);
+    document.body.classList.remove('touring');
+    bubble.hidden = true;
+  }
   function tour(i = 0) {
-    const steps = STEPS[u.role] || STEPS.other;
-    const end = () => {
-      touring = false;
-      localStorage.setItem(seen, '1');
-      bubble.hidden = true;
-    };
+    unmark();
     if (i >= steps.length) return end();
     touring = true;
+    sessionStorage.setItem(stepKey, i);
+    document.body.classList.add('touring'); // trang chat hiện lại menu
+    const [selector, msg] = steps[i];
+    // Chọn nút đang nhìn thấy được trên trang này
+    target = [...document.querySelectorAll(selector)].find((el) => el.offsetParent);
+    target?.classList.add('guide-target');
+    // Bấm đúng nút được chỉ thì trang mới hiện luôn bước tiếp theo
+    target?.addEventListener('click', () => touring && sessionStorage.setItem(stepKey, i + 1), { once: true });
+    target?.scrollIntoView({ block: 'nearest' });
     jump();
-    say(steps[i], [[i === steps.length - 1 ? 'Xong' : 'Tiếp', () => tour(i + 1)], ['Bỏ qua', end]], 0);
+    const last = i === steps.length - 1;
+    say(msg, [[last ? 'Xong' : 'Tiếp', () => tour(i + 1)], ['Dừng', end]], 0);
+  }
+
+  // Hỏi trước khi hướng dẫn
+  function ask() {
+    touring = true;
+    jump();
+    say(
+      'Meowww~~~~ Bạn có muốn mình hướng dẫn cách dùng không?',
+      [
+        ['Có', () => (localStorage.setItem(asked, '1'), tour())],
+        ['Không', () => (localStorage.setItem(asked, '1'), end())],
+      ],
+      0,
+    );
   }
 
   // Lời khen do achievements.js gửi (giữ lại được khi chuyển trang)
@@ -87,7 +131,7 @@
   cat.onclick = () => {
     if (touring) return jump();
     jump();
-    say('Meowww~~~~', [['Hướng dẫn lại', () => tour()]]);
+    ask();
   };
   cat.onmouseenter = () => {
     if (bubble.hidden) say('Meow? 🐾', [], 1500);
@@ -103,6 +147,7 @@
     }, 45000 + Math.random() * 45000);
   })();
 
-  if (!localStorage.getItem(seen)) tour();
+  if (sessionStorage.getItem(stepKey) !== null) tour(Number(sessionStorage.getItem(stepKey)));
+  else if (!localStorage.getItem(asked)) ask();
   else praise();
 })();
