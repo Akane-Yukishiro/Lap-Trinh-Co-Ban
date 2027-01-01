@@ -4,7 +4,7 @@
 const FB = 'https://www.gstatic.com/firebasejs/13.5.1/';
 
 // Gắn sự kiện cho các nút Google / GitHub
-function setupSocial(db, buttons, msg) {
+function setupSocial(db, buttons, msg, roleGetter) {
   let fb;
   // Tải sẵn để khi bấm nút, cửa sổ đăng nhập không bị trình duyệt chặn
   if (FIREBASE_CONFIG.apiKey)
@@ -41,7 +41,7 @@ function setupSocial(db, buttons, msg) {
               name: user.displayName || email.split('@')[0],
               email,
               password: null,
-              role: 'student',
+              role: roleGetter?.() === 'teacher' ? 'teacher' : 'student',
               active: true,
               createdAt: now,
               updatedAt: now,
