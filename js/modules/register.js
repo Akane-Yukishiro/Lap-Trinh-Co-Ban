@@ -3,6 +3,28 @@
 page((db, m) => {
   m.replaceChildren($('#register-view').content.cloneNode(true));
   const msg = m.querySelector('.bad');
+  let role = 'student';
+  const description = $('#register-description');
+  const roleInput = $('#register-role');
+  const teacherCodeWrap = $('#teacher-code-wrap');
+  const setRole = (value) => {
+    role = value === 'teacher' ? 'teacher' : 'student';
+    roleInput.value = role;
+    description.textContent =
+      role === 'teacher'
+        ? 'Tạo tài khoản giảng viên để quản lý lớp học và bài tập'
+        : 'Tạo tài khoản miễn phí để luyện lập trình C++';
+    teacherCodeWrap.hidden = role !== 'teacher';
+    m.querySelectorAll('[data-role]').forEach((button) => {
+      const selected = button.dataset.role === role;
+      button.setAttribute('aria-selected', selected);
+      button.tabIndex = selected ? 0 : -1;
+    });
+  };
+  m.querySelectorAll('[data-role]').forEach((button) => {
+    button.onclick = () => setRole(button.dataset.role);
+  });
+  setRole('student');
   $('#birth').max = new Date().toISOString().slice(0, 10);
   // Nút Hiện / Ẩn mật khẩu
   $('#eye').onclick = () => {
@@ -10,11 +32,12 @@ page((db, m) => {
     $('#password').type = show ? 'text' : 'password';
     $('#eye').textContent = show ? 'Ẩn' : 'Hiện';
   };
-  setupSocial(db, m.querySelectorAll('[data-social]'), msg);
+  setupSocial(db, m.querySelectorAll('[data-social]'), msg, () => role);
   // Xử lý khi gửi form đăng ký
   m.querySelector('form').onsubmit = (e) => {
     e.preventDefault();
-    const { email, password, birth } = Object.fromEntries(new FormData(e.target));
+    const { email, password, birth, role: chosenRole, teacherCode } =
+      Object.fromEntries(new FormData(e.target));
     if (!/^(?=.*\p{L})(?=.*\d)(?=.*[^\p{L}\d]).{8,}$/u.test(password))
       return (msg.textContent =
         'Mật khẩu cần ít nhất 8 ký tự, có chữ cái, số và ký hiệu.');
@@ -27,15 +50,19 @@ page((db, m) => {
       email,
       password,
       birth,
-      role: 'student',
+      role: chosenRole === 'teacher' ? 'teacher' : 'student',
       active: true,
       createdAt: now,
       updatedAt: now,
+      ...(chosenRole === 'teacher' && teacherCode.trim()
+        ? { teacherCode: teacherCode.trim() }
+        : {}),
     };
     db.users.push(u);
     save(db);
     sessionStorage.removeItem('me');
     localStorage.setItem('me', JSON.stringify({ id: u.id, name: u.name, role: u.role }));
-    location.href = 'student-problem-list.html';
+    location.href =
+      u.role === 'teacher' ? 'teacher-dashboard.html' : 'student-dashboard.html';
   };
 });
