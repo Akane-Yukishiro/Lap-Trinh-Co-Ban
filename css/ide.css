@@ -295,7 +295,7 @@ body.ide {
   margin: 0;
   overflow: auto;
   white-space: pre-wrap;
-  font-family: Consolas, 'Courier New', monospace;
+  font-family: var(--font-mono);
 }
 .terminal label {
   display: flex;
@@ -311,7 +311,7 @@ body.ide {
   background: var(--surface);
   color: var(--muted);
   border: 1px solid var(--border);
-  font-family: Consolas, 'Courier New', monospace;
+  font-family: var(--font-mono);
 }
 .ide .issue {
   display: block;
