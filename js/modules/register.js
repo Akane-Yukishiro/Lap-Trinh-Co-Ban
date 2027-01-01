@@ -12,30 +12,16 @@ page((db, m) => {
   };
   setupSocial(db, m.querySelectorAll('[data-social]'), msg);
   // Xử lý khi gửi form đăng ký
-  m.querySelector('form').onsubmit = (e) => {
+  m.querySelector('form').onsubmit = async (e) => {
     e.preventDefault();
-    const { email, password, birth } = Object.fromEntries(new FormData(e.target));
+    const { email, password } = Object.fromEntries(new FormData(e.target));
     if (!/^(?=.*\p{L})(?=.*\d)(?=.*[^\p{L}\d]).{8,}$/u.test(password))
       return (msg.textContent =
         'Mật khẩu cần ít nhất 8 ký tự, có chữ cái, số và ký hiệu.');
-    if (db.users.some((u) => u.email.toLowerCase() === email.toLowerCase()))
-      return (msg.textContent = 'Email này đã được đăng ký.');
-    const now = new Date().toISOString();
-    const u = {
-      id: Date.now(),
-      name: email.split('@')[0],
-      email,
-      password,
-      birth,
-      role: 'student',
-      active: true,
-      createdAt: now,
-      updatedAt: now,
-    };
-    db.users.push(u);
-    save(db);
-    sessionStorage.removeItem('me');
-    localStorage.setItem('me', JSON.stringify({ id: u.id, name: u.name, role: u.role }));
-    location.href = 'student-problem-list.html';
+    try {
+      enter(await (await fire()).register(email.split('@')[0], email, password));
+    } catch (err) {
+      msg.textContent = 'Đăng ký thất bại: ' + (err.code || err.message);
+    }
   };
 });
