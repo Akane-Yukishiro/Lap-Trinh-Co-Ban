@@ -4,7 +4,18 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const me = () => JSON.parse(sessionStorage.getItem('me') || localStorage.getItem('me'));
-const save = (db) => localStorage.setItem('db', JSON.stringify(db));
+let cloud; // chỉ có sau khi tải dữ liệu Firebase thành công
+const save = (db) => {
+  localStorage.setItem('db', JSON.stringify(db));
+  return cloud?.save(db).catch((e) => alert('Chưa lưu được lên máy chủ: ' + e.message));
+};
+const fire = () => import('./firebase.js');
+function enter(u, keep = true) {
+  localStorage.removeItem('me');
+  sessionStorage.removeItem('me');
+  (keep ? localStorage : sessionStorage).setItem('me', JSON.stringify({ id: u.id, name: u.name, role: u.role }));
+  location.href = { student: 'student-problem-list', teacher: 'teacher-dashboard', admin: 'admin-dashboard' }[u.role] + '.html';
+}
 // ===== DỮ LIỆU: đọc từ LocalStorage, lần đầu (hoặc bản cũ) thì nạp db.json =====
 async function getDB() {
   let db = JSON.parse(localStorage.getItem('db'));
@@ -19,6 +30,19 @@ async function getDB() {
       db.version = seed.version;
     } else db = seed;
     save(db);
+  }
+  try {
+    const fb = await fire();
+    await fb.load(db);
+    cloud = fb;
+    if (me() && me().id !== fb.current()) {
+      localStorage.removeItem('me');
+      sessionStorage.removeItem('me');
+      location.replace('login.html');
+    }
+    localStorage.setItem('db', JSON.stringify(db));
+  } catch (e) {
+    console.error('Firebase:', e);
   }
   return db;
 }
@@ -96,7 +120,8 @@ async function page(render) {
       ${links}${u ? '<button class="btn" id="out">Đăng xuất</button>' : ''}
     </div>`;
   if (u)
-    $('#out').onclick = () => {
+    $('#out').onclick = async () => {
+      await fire().then((fb) => fb.logout()).catch(console.error);
       localStorage.removeItem('me');
       sessionStorage.removeItem('me');
       location.href = 'login.html';

@@ -1,12 +1,12 @@
 // ========== JS: Cấu hình Firebase ==========
 // Thông tin web app lấy từ Firebase Console (Project settings > Your apps)
-// social.js sẽ tự tải SDK từ Google và khởi tạo bằng cấu hình này
+// Chỉ thay giá trị, không dán import/initializeApp vào đây
 window.FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyBt8oWp9tTSv96xfn-Mwn1QNd2uLuedXCw',
-  authDomain: 'web-c-648f6.firebaseapp.com',
-  projectId: 'web-c-648f6',
-  storageBucket: 'web-c-648f6.firebasestorage.app',
-  messagingSenderId: '697590622354',
-  appId: '1:697590622354:web:76b3984aa2c0e08d62de4b',
-  measurementId: 'G-6GSK296LM4',
+  apiKey: 'AIzaSyDL07mOAUEgcni9CiV9mrUAYp5PezB3aok',
+  authDomain: 'mon3trcode.firebaseapp.com',
+  projectId: 'mon3trcode',
+  storageBucket: 'mon3trcode.firebasestorage.app',
+  messagingSenderId: '100925065117',
+  appId: '1:100925065117:web:d2eb6710f44d426c8c5174',
+  measurementId: 'G-6RE47SP3VE'
 };
