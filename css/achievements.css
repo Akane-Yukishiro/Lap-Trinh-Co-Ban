@@ -12,7 +12,7 @@
   padding: 12px 14px;
   background: var(--surface-2);
   color: var(--text);
-  font-family: Consolas, 'Courier New', monospace;
+  font-family: var(--font-mono);
   border: 3px solid var(--border);
   box-shadow: inset 0 0 0 3px var(--muted);
   animation: mc-slide 4.2s ease both;
@@ -82,7 +82,7 @@
   padding: 32px 24px;
   width: min(460px, calc(100vw - 32px));
   box-sizing: border-box;
-  font-family: Consolas, 'Courier New', monospace;
+  font-family: var(--font-mono);
   overflow: hidden;
 }
 .wow::backdrop {
