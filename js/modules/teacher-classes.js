@@ -11,7 +11,11 @@ page((db, m) => {
     return `<svg viewBox="0 0 200 60" role="img" aria-label="Điểm qua các lần nộp: ${v.join(', ')}"><polyline fill="none" stroke="#253a6b" stroke-width="2" points="${pts.join(' ')}"/>${pts.map(([x, y], i) => /* HTML */ `<circle cx="${x}" cy="${y}" r="3"><title>${v[i]}/10</title></circle>`).join('')}</svg>`;
   };
   m.innerHTML =
-    /* HTML */ `<p><a href="chat.html">Tạo lớp và nhắn tin ở mục Trò chuyện</a></p>` +
+    /* HTML */ `<form id="create-class" class="card create-class">
+      <h2>Tạo lớp học mới</h2>
+      <input name="name" required maxlength="60" placeholder="Tên lớp học" />
+      <button type="submit">Tạo lớp</button>
+    </form>` +
     (classes
       .map(
         (c) =>
@@ -42,6 +46,22 @@ page((db, m) => {
           </section>`,
       )
       .join('') || '<p>Bạn chưa có lớp nào.</p>');
+  $('#create-class').onsubmit = (e) => {
+    e.preventDefault();
+    const name = e.target.elements.name.value.trim();
+    if (!name) return;
+    const now = new Date().toISOString();
+    db.classes.push({
+      id: Date.now(),
+      name,
+      teacherId: me().id,
+      studentIds: [],
+      createdAt: now,
+      updatedAt: now,
+    });
+    save(db);
+    location.reload();
+  };
   m.insertAdjacentHTML(
     'afterbegin',
     Home.banner(
