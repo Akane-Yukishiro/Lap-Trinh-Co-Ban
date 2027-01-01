@@ -8,9 +8,10 @@ body.dash > header nav {
 }
 body.dash > main {
   max-width: none;
+  width: 100%;
+  overflow-x: hidden;
   padding: 0;
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  display: block;
   min-height: calc(100vh - 73px);
 }
 .side {
@@ -90,11 +91,14 @@ body.dash > main {
   cursor: pointer;
 }
 .content {
+  width: min(100%, 1100px);
+  margin: 0 auto;
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;
   min-width: 0;
+  box-sizing: border-box;
 }
 .hello {
   margin: 0;
@@ -107,22 +111,28 @@ body.dash > main {
   gap: 20px;
 }
 .blue {
-  --c: var(--info);
+  --c: var(--accent);
 }
 .sky {
-  --c: var(--surface);
+  --c: var(--accent-soft);
 }
 .yellow {
-  --c: var(--surface);
+  --c: var(--accent-soft);
 }
 .red {
-  --c: var(--surface);
+  --c: var(--accent-soft);
 }
 .stat {
   background: var(--c);
-  color: var(--text);
+  color: var(--text-inverse);
+  border: 1px solid var(--accent);
   border-radius: 2px;
   padding: 16px;
+}
+.stat.sky,
+.stat.yellow,
+.stat.red {
+  color: var(--text);
 }
 .stat b {
   display: block;
@@ -264,7 +274,7 @@ body.dash > main {
 .tile strong {
   grid-column: 1/-1;
   background: var(--c);
-  color: var(--text);
+  color: var(--text-inverse);
   padding: 18px 8px;
   font-size: 17px;
 }
@@ -276,6 +286,21 @@ body.dash > main {
   padding: 10px;
   font-size: 12px;
   color: var(--muted);
+}
+
+.tile.blue strong,
+.tile.sky strong,
+.tile.yellow strong,
+.tile.red strong {
+  color: var(--text-inverse);
+}
+
+.tile.sky strong,
+.tile.yellow strong,
+.tile.red strong {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
 }
 .tile b {
   display: block;
@@ -291,8 +316,7 @@ body.dash > main {
 }
 @media (max-width: 750px) {
   body.dash > main {
-    display: flex;
-    flex-direction: column;
+    display: block;
   }
   .content {
     order: -1;
