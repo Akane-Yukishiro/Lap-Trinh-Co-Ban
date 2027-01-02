@@ -18,7 +18,7 @@ page((db, m) => {
     $('#eye').setAttribute('aria-pressed', show);
   };
   // Xử lý khi bấm Đăng nhập
-  m.querySelector('form').onsubmit = (e) => {
+  m.querySelector('form').onsubmit = async (e) => {
     e.preventDefault();
     const { email, password, keep } = Object.fromEntries(new FormData(e.target));
     const u = db.users.find(

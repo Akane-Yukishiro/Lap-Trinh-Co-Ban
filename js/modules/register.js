@@ -34,7 +34,7 @@ page((db, m) => {
   };
   setupSocial(db, m.querySelectorAll('[data-social]'), msg, () => role);
   // Xử lý khi gửi form đăng ký
-  m.querySelector('form').onsubmit = (e) => {
+  m.querySelector('form').onsubmit = async (e) => {
     e.preventDefault();
     const { email, password, birth, role: chosenRole, teacherCode } =
       Object.fromEntries(new FormData(e.target));

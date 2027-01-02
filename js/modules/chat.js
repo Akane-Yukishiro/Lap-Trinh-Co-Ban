@@ -1,4 +1,4 @@
-// ========== JS: Trò chuyện ==========
+// ========== JS: Trò chuyện: chat tổng, kênh lớp, tin nhắn riêng ==========
 page((db, m) => {
   const u = me();
   if (!u) return location.replace('login.html');
@@ -23,6 +23,7 @@ page((db, m) => {
       <h3 id="title"></h3>
       <div id="members" class="chat-members"></div>
       <div id="log"></div>
+      <p id="error" class="bad" role="alert" style="margin: 0 12px" hidden></p>
       <form id="send">
         <input name="t" placeholder="Aa" aria-label="Tin nhắn" autocomplete="off" required maxlength="500" />
         <button aria-label="Gửi">➤</button>
@@ -30,11 +31,43 @@ page((db, m) => {
     </section>
   </div>`;
 
-  // Ảnh đại diện là chữ cái đầu của tên
+  // Kênh chung dùng chữ cái đầu làm ảnh
   const avatar = (text) => `<span class="ava">${esc(text.trim()[0] || '?')}</span>`;
+  const label = (text) => `<small style="margin: 14px 8px 2px">${text}</small>`;
+  const fail = (what) => (e) => {
+    console.error(what, e);
+    $('#error').textContent = `${what} (${e.code || e.message})`;
+    $('#error').hidden = false;
+  };
+  const nameOf = (id) => (id === u.id ? u.name : people.find((p) => p.id === id)?.name || 'Ẩn danh');
+  const peerOf = (key) => key.slice(2).split('_').find((id) => id !== u.id);
+  const mine = () => classes.filter((c) => c.teacherId === u.id || c.studentIds.includes(u.id));
 
-  const mine = (d) =>
-    d.classes.filter((c) => c.teacherId === u.id || c.studentIds.includes(u.id));
+  const listen = (key) => {
+    if (listening.has(key)) return;
+    listening.add(key);
+    const got = (list) => {
+      msgs[key] = list;
+      draw();
+    };
+    cloud.watchMessages(key, got, fail('Không tải được tin nhắn'));
+  };
+  const open = (key) => {
+    room = key;
+    if (key[0] === 'd') listen(key);
+    $('#error').hidden = true;
+    draw();
+  };
+
+  // Một dòng trong danh sách đoạn chat
+  const item = (r) => {
+    const last = r.last ?? msgs[r.key]?.at(-1)?.text;
+    return `<button data-room="${esc(r.key)}" aria-pressed="${r.key === room}">
+      ${r.peer ? userAva(r.peer) : avatar(r.title)}
+      <span><b>${esc(r.title)}</b><small>${esc(last || 'Chưa có tin nhắn')}</small></span>
+    </button>`;
+  };
+
   const draw = () => {
     const d = load(),
       list = mine(d);
@@ -70,8 +103,7 @@ page((db, m) => {
       })
       .join(' | ');
     $('#log').innerHTML =
-      d.messages
-        .filter((x) => x.classId === room)
+      (msgs[room] || [])
         .map((x) =>
           x.userId === u.id
             ? `<div class="bubble-row mine"><div><small>${esc(userInfo(d, x.userId).name)} · ${userInfo(d, x.userId).role}</small><p class="bubble">${esc(x.text)}</p></div></div>`
@@ -81,53 +113,52 @@ page((db, m) => {
         )
         .join('') || '<p>Chưa có tin nhắn.</p>';
     $('#log').scrollTop = 1e9;
-    m.querySelectorAll('[data-room]').forEach(
-      (b) =>
-        (b.onclick = () => {
-          room = b.dataset.room ? Number(b.dataset.room) : null;
-          draw();
-        }),
-    );
+    m.querySelectorAll('[data-room]').forEach((b) => (b.onclick = () => open(b.dataset.room)));
   };
 
+  // Tìm người: nhắn riêng; sinh viên tìm giảng viên thì vào lớp được luôn
   const search = () => {
-    const d = load(),
-      q = $('#find').value.trim().toLowerCase();
-    const teachers = q
-      ? d.users.filter(
-          (t) =>
-            t.role === 'teacher' &&
-            t.active &&
-            (t.name + ' ' + t.email).toLowerCase().includes(q),
-        )
+    const q = $('#find').value.trim().toLowerCase();
+    const hits = q
+      ? people
+          .filter((p) => p.id !== u.id && p.active !== false)
+          .filter((p) => (p.name + ' ' + (p.email || '')).toLowerCase().includes(q))
+          .slice(0, 10)
       : [];
-    $('#found').innerHTML =
-      teachers
+    const classRows = (t) =>
+      classes
+        .filter((c) => c.teacherId === t.id)
         .map(
-          (t) =>
-            /* HTML */ `<p><b>${esc(t.name)}</b> (${esc(t.email)})</p>` +
-            (d.classes
-              .filter((c) => c.teacherId === t.id)
-              .map(
-                (c) =>
-                  /* HTML */ `<div class="row">
-                    <span>${esc(c.name)}</span
-                    >${c.studentIds.includes(u.id) ? '<small>Đã tham gia</small>' : /* HTML */ `<button data-join="${c.id}">Vào lớp</button>`}
-                  </div>`,
-              )
-              .join('') || '<small>Chưa có lớp.</small>'),
+          (c) =>
+            /* HTML */ `<div class="row">
+              <span>${esc(c.name)}</span
+              >${c.studentIds.includes(u.id) ? '<small>Đã tham gia</small>' : /* HTML */ `<button data-join="${esc(c.id)}">Vào lớp</button>`}
+            </div>`,
         )
-        .join('') || (q ? '<p>Không tìm thấy giảng viên.</p>' : '');
+        .join('');
+    $('#found').innerHTML =
+      hits
+        .map(
+          (p) =>
+            /* HTML */ `<div class="row">
+              <span><b>${esc(p.name)}</b> <small>${roles[p.role] || ''}</small></span>
+              <button data-dm="${esc(p.id)}">Nhắn tin</button>
+            </div>` + (u.role === 'student' && p.role === 'teacher' ? classRows(p) : ''),
+        )
+        .join('') || (q ? '<p>Không tìm thấy ai.</p>' : '');
+    m.querySelectorAll('[data-dm]').forEach(
+      (b) =>
+        (b.onclick = () => {
+          $('#find').value = '';
+          search();
+          open(cloud.dmRoom(b.dataset.dm));
+        }),
+    );
     m.querySelectorAll('[data-join]').forEach(
       (b) =>
         (b.onclick = () => {
-          const d2 = load(),
-            c = d2.classes.find((x) => x.id == b.dataset.join);
-          if (!c.studentIds.includes(u.id)) c.studentIds.push(u.id);
-          save(d2);
-          room = c.id;
-          search();
-          draw();
+          room = 'c:' + b.dataset.join;
+          cloud.joinClass(b.dataset.join).catch(fail('Chưa vào được lớp'));
         }),
     );
   };
@@ -143,13 +174,36 @@ page((db, m) => {
   if ($('#find')) $('#find').oninput = search;
   $('#send').onsubmit = (e) => {
     e.preventDefault();
-    const text = e.target.elements.t.value.trim();
-    if (text) {
-      add('messages', { classId: room, userId: u.id, text });
-      e.target.reset();
-      draw();
-    }
+    const input = e.target.elements.t,
+      text = input.value.trim();
+    if (!text) return;
+    $('#error').hidden = true;
+    input.value = '';
+    cloud.sendMessage(room, text).catch((err) => {
+      input.value ||= text;
+      fail('Chưa gửi được')(err);
+    });
   };
-  addEventListener('storage', draw);
+
   draw();
+  listen('g');
+  cloud.watchClasses((list) => {
+    classes = list.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+    // Chỉ nghe tin của lớp máy chủ đã xác nhận, nếu không rules sẽ từ chối
+    mine()
+      .filter((c) => !c.pending)
+      .forEach((c) => listen('c:' + c.id));
+    search();
+    draw();
+  }, fail('Không tải được danh sách lớp'));
+  cloud.watchDms((list) => {
+    const time = (d) => d.updatedAt?.toMillis?.() ?? Date.now();
+    dms = list.sort((a, b) => time(b) - time(a));
+    draw();
+  }, fail('Không tải được tin nhắn riêng'));
+  cloud.watchPeople((list) => {
+    people = list;
+    search();
+    draw();
+  }, fail('Không tải được danh bạ'));
 });

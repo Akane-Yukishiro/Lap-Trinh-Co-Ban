@@ -34,7 +34,7 @@ function adminShell(m, title, content) {
   m.innerHTML = `
     <aside class="side">
       <div class="user">
-        <span class="avatar">👤</span>
+        <img class="avatar" alt="" src="${localStorage.getItem('avatar-' + u.id) || '../img/mascot.jpg'}">
         <div><b>${esc(u.name)}</b><br>${esc(u.email)}</div>
       </div>
       <nav aria-label="Quản trị">${links}<button id="logout">🚪 Đăng xuất</button></nav>

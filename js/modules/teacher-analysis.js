@@ -57,7 +57,7 @@ page((db, m) => {
     (fresh.comments ||= []).push({
       id: Date.now(),
       teacherId: u.id,
-      studentId: Number(e.target.dataset.id),
+      studentId: fresh.users.find((x) => String(x.id) === e.target.dataset.id)?.id,
       text,
       createdAt: now,
       updatedAt: now,

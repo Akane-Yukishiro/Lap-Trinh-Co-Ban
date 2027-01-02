@@ -25,6 +25,19 @@ async function getDB() {
     } else db = seed;
     save(db);
   }
+  try {
+    const fb = await fire();
+    await fb.load(db);
+    cloud = fb;
+    if (me() && me().id !== fb.current()) {
+      localStorage.removeItem('me');
+      sessionStorage.removeItem('me');
+      location.replace('login.html');
+    }
+    localStorage.setItem('db', JSON.stringify(db));
+  } catch (e) {
+    console.error('Firebase:', e);
+  }
   return db;
 }
 // ===== MENU: danh sách [tên trang, nhãn] theo từng vai trò =====
@@ -63,6 +76,9 @@ const MENU = {
 async function page(render) {
   const u = me(),
     role = u ? u.role : 'guest';
+  // Đã đăng nhập thì không ở lại trang đăng nhập / đăng ký
+  if (HOME[role] && /\/(login|register)(\.html)?$/.test(location.pathname))
+    return location.replace(HOME[role] + '.html');
   const need = location.pathname.split('/').pop().split('-')[0];
   if (['student', 'teacher', 'admin'].includes(need) && need !== role)
     return location.replace('403.html');
@@ -246,7 +262,8 @@ async function page(render) {
     document.body.appendChild(sidebar);
   }
   if (u)
-    $('#out').onclick = () => {
+    $('#out').onclick = async () => {
+      await fire().then((fb) => fb.logout()).catch(console.error);
       localStorage.removeItem('me');
       sessionStorage.removeItem('me');
       location.href = 'login.html';
