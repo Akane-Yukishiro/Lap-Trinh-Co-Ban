@@ -10,11 +10,13 @@ const save = (db) => {
   return cloud?.save(db).catch((e) => alert('Chưa lưu được lên máy chủ: ' + e.message));
 };
 const fire = () => import('./firebase.js');
+// Trang chủ của từng vai trò
+const HOME = { student: 'student-problem-list', teacher: 'teacher-dashboard', admin: 'admin-dashboard' };
 function enter(u, keep = true) {
   localStorage.removeItem('me');
   sessionStorage.removeItem('me');
   (keep ? localStorage : sessionStorage).setItem('me', JSON.stringify({ id: u.id, name: u.name, role: u.role }));
-  location.href = { student: 'student-problem-list', teacher: 'teacher-dashboard', admin: 'admin-dashboard' }[u.role] + '.html';
+  location.replace(HOME[u.role] + '.html'); // replace: nút Back không quay lại trang đăng nhập
 }
 // ===== DỮ LIỆU: đọc từ LocalStorage, lần đầu (hoặc bản cũ) thì nạp db.json =====
 async function getDB() {
@@ -82,6 +84,9 @@ const MENU = {
 async function page(render) {
   const u = me(),
     role = u ? u.role : 'guest';
+  // Đã đăng nhập thì không ở lại trang đăng nhập / đăng ký
+  if (HOME[role] && /\/(login|register)(\.html)?$/.test(location.pathname))
+    return location.replace(HOME[role] + '.html');
   const need = location.pathname.split('/').pop().split('-')[0];
   if (['student', 'teacher', 'admin'].includes(need) && need !== role)
     return location.replace('403.html');
@@ -113,7 +118,7 @@ async function page(render) {
         >`,
     )
     .join('');
-  $('nav').innerHTML = /* HTML */ `<a class="brand" href="index.html"
+  $('nav').innerHTML = /* HTML */ `<a class="brand" href="${HOME[role] ? HOME[role] + '.html' : 'index.html'}"
       ><span class="brand-logo">C</span>CodeSkill C++</a
     >
     <div class="menu">
