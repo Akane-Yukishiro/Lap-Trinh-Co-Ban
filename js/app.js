@@ -72,6 +72,11 @@ const MENU = {
     ['admin-problem-config', 'Cấu hình hệ thống'],
   ],
 };
+const HOME = {
+  student: 'student-dashboard',
+  teacher: 'teacher-dashboard',
+  admin: 'admin-dashboard',
+};
 // ===== KHUNG TRANG: kiểm tra quyền, vẽ header/menu, rồi gọi phần riêng của trang =====
 async function page(render) {
   const u = me(),
@@ -116,9 +121,11 @@ async function page(render) {
       >Bài giảng</a>`;
   const navHtml = role === 'student'
     ? /* HTML */ `
-      <a class="brand" href="index.html"
-        ><span class="brand-logo">C</span>CodeSkill C++</a
-      >
+      <a class="brand" href="index.html">
+        <img src="images/beb896a8-8fbe-42c8-a03d-8a729b245c33.webp"
+          alt="CODESkill C++ Logo" class="brand-logo-img" />
+        <span class="brand-title">CODESkill C++</span>
+      </a>
       <div class="menu">
         ${lectureLink}
         <a class="btn" href="student-problem-list.html"
@@ -191,9 +198,11 @@ async function page(render) {
       </div>`
     : role === 'guest'
       ? /* HTML */ `
-      <a class="brand" href="index.html"
-        ><span class="brand-logo">C</span>CodeSkill C++</a
-      >
+      <a class="brand" href="index.html">
+        <img src="images/beb896a8-8fbe-42c8-a03d-8a729b245c33.webp"
+          alt="CODESkill C++ Logo" class="brand-logo-img" />
+        <span class="brand-title">CODESkill C++</span>
+      </a>
       <div class="menu guest-menu">
         <a class="btn btn-primary guest-login" href="login.html"
           ${here === 'login.html' ? ' aria-current="page"' : ''}
@@ -206,13 +215,17 @@ async function page(render) {
       </div>`
       : role === 'teacher'
         ? /* HTML */ `
-      <a class="brand" href="index.html"
-        ><span class="brand-logo">C</span>CodeSkill C++</a
-      >`
+      <a class="brand" href="index.html">
+        <img src="images/beb896a8-8fbe-42c8-a03d-8a729b245c33.webp"
+          alt="CODESkill C++ Logo" class="brand-logo-img" />
+        <span class="brand-title">CODESkill C++</span>
+      </a>`
         : /* HTML */ `
-      <a class="brand" href="index.html"
-        ><span class="brand-logo">C</span>CodeSkill C++</a
-      >
+      <a class="brand" href="index.html">
+        <img src="images/beb896a8-8fbe-42c8-a03d-8a729b245c33.webp"
+          alt="CODESkill C++ Logo" class="brand-logo-img" />
+        <span class="brand-title">CODESkill C++</span>
+      </a>
       <div class="menu">
         ${links}${u ? '<button type="button" class="btn" id="out">Đăng xuất</button>' : ''}
       </div>`;

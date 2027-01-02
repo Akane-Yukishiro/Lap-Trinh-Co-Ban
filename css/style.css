@@ -76,6 +76,11 @@
   --font-code: var(--font-mono);
 }
 
+[data-theme='light'] .brand,
+[data-theme='light'] .brand-title {
+  color: var(--text);
+}
+
 [data-theme="light"] {
   color-scheme: light;
 
@@ -276,25 +281,16 @@ header nav {
 
 header .brand,
 .topbar .brand,
-.navbar .brand {
-  display: flex;
+.navbar .brand,
+.brand {
+  display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: var(--text);
+  color: #ffffff;
   text-decoration: none;
-  font-size: 0 !important;
-  font-weight: 750;
-  letter-spacing: 0.01em;
-}
-
-header .brand::after,
-.topbar .brand::after,
-.navbar .brand::after {
-  content: "CODESkill C++";
-  color: var(--text);
-  font-size: 20px;
-  font-family: var(--font-mono);
-  letter-spacing: 0.02em;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 header .menu a[href="visitor-problem-overview.html"],
@@ -359,7 +355,7 @@ header .menu a.guest-register {
   transform: none;
   margin: 0;
   padding: 0 18px;
-  border: 1px solid var(--accent);
+  border: none;
   border-radius: 0;
   background: var(--accent) !important;
   color: var(--text-inverse) !important;
@@ -387,20 +383,32 @@ header .menu a.guest-register[aria-current] {
   color: var(--text-inverse) !important;
 }
 
-header .brand-logo,
-.topbar .brand-logo,
-.navbar .brand-logo {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--accent);
-  border-radius: 0;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 15px;
-  font-weight: 800;
-  box-shadow: inset 0 0 18px var(--accent-inset);
+.brand-logo-img {
+  width: 36px;
+  height: 36px;
+  display: block;
+  object-fit: contain;
+  border-radius: 8px;
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+header .brand:hover .brand-logo-img,
+.topbar .brand:hover .brand-logo-img,
+.navbar .brand:hover .brand-logo-img {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 6px rgba(163, 230, 53, 0.6));
+}
+
+.brand-title {
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 header .menu,
@@ -488,7 +496,7 @@ body.role-student > header .menu .lecture-link {
 .dropdown-menu a:hover,
 .dropdown-menu a[aria-current],
 .dropdown-menu .dropdown-item:hover {
-  background: var(--accent-soft);
+  background: transparent;
   color: var(--accent);
 }
 
@@ -983,6 +991,10 @@ body.role-teacher > main.home {
   padding: 0;
 }
 
+body.role-teacher .shortcuts {
+  display: none !important;
+}
+
 body.role-teacher > header {
   position: fixed;
   top: 0;
@@ -1011,11 +1023,7 @@ body.role-teacher > header .brand {
 }
 
 body.role-teacher > header .brand::after {
-  content: "CODESkill C++";
-  color: var(--text);
-  font-size: 20px;
-  font-family: var(--font-mono);
-  letter-spacing: 0.02em;
+  content: none;
 }
 
 body.role-teacher > header .menu {
@@ -1535,5 +1543,101 @@ textarea,
   .r2,
   .r3 {
     animation: none !important;
+  }
+
+}
+
+/* Shared action button system - page CSS may override, so use explicit specificity */
+html body button:not(.teacher-logout):not(.logout):not(.dropdown-toggle):not(.student-status-toggle):not(.buddy-cat),
+html body a.btn:not(.btn-primary):not(.guest-register):not(.guest-login),
+html body input[type='submit'] {
+  border: 1px solid var(--accent) !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+  color: var(--accent) !important;
+  font-family: var(--font-mono);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+html body button:not(.teacher-logout):not(.logout):not(.dropdown-toggle):not(.student-status-toggle):not(.buddy-cat):hover,
+html body a.btn:not(.btn-primary):not(.guest-register):not(.guest-login):hover,
+html body input[type='submit']:hover {
+  background: var(--accent) !important;
+  color: var(--text-inverse) !important;
+  border-color: var(--accent-hover) !important;
+}
+
+html body button.primary,
+html body button.submit,
+html body button.settings-primary,
+html body button.lecture-primary,
+html body input[type='submit'] {
+  border: 1px solid var(--accent) !important;
+  background: var(--accent) !important;
+  color: var(--text-inverse) !important;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+html body button.primary:hover,
+html body button.submit:hover,
+html body button.settings-primary:hover,
+html body button.lecture-primary:hover,
+html body input[type='submit']:hover {
+  background: var(--accent-hover) !important;
+  color: var(--text-inverse) !important;
+}
+
+html body button.google,
+html body button.settings-secondary,
+html body button.secondary,
+html body button.btn-secondary {
+  border: 1px solid var(--accent) !important;
+  background: transparent !important;
+  color: var(--accent) !important;
+}
+
+html body button.google:hover,
+html body button.settings-secondary:hover,
+html body button.secondary:hover,
+html body button.btn-secondary:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent-hover) !important;
+}
+
+html body button.role-tab {
+  border: 1px solid var(--border) !important;
+  background: var(--surface-2) !important;
+  color: var(--text-secondary) !important;
+}
+
+html body button.role-tab[aria-selected='true'] {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+html body a.btn[aria-current],
+html body a.btn.active,
+html body button[aria-pressed='true'] {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+body.role-teacher:not(.ide):not(.dash) > h1 {
+  padding-top: 94px !important;
+}
+
+body.role-teacher > main.home {
+  padding: 94px 24px 24px !important;
+}
+
+@media (max-width: 900px) {
+  body.role-teacher > main.home {
+    padding: 94px 16px 330px !important;
   }
 }

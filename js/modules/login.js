@@ -21,8 +21,14 @@ page((db, m) => {
   m.querySelector('form').onsubmit = async (e) => {
     e.preventDefault();
     const { email, password, keep } = Object.fromEntries(new FormData(e.target));
-    const u = db.users.find(
-      (x) => x.email === email && x.password === password && x.active,
+    const normalizedEmail = email.trim().toLowerCase();
+    const freshDb = JSON.parse(localStorage.getItem('db') || 'null') || db;
+    const users = Array.isArray(freshDb.users) ? freshDb.users : [];
+    const u = users.find(
+      (x) =>
+        (x.email || '').trim().toLowerCase() === normalizedEmail &&
+        x.password === password &&
+        x.active,
     );
     if (!u) return (msg.textContent = 'Sai thông tin hoặc tài khoản bị khóa.');
     localStorage.removeItem('me');

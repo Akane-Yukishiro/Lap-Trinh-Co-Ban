@@ -38,16 +38,23 @@ page((db, m) => {
     e.preventDefault();
     const { email, password, birth, role: chosenRole, teacherCode } =
       Object.fromEntries(new FormData(e.target));
+    const normalizedEmail = email.trim().toLowerCase();
     if (!/^(?=.*\p{L})(?=.*\d)(?=.*[^\p{L}\d]).{8,}$/u.test(password))
       return (msg.textContent =
         'Mật khẩu cần ít nhất 8 ký tự, có chữ cái, số và ký hiệu.');
-    if (db.users.some((u) => u.email.toLowerCase() === email.toLowerCase()))
+    const freshDb = JSON.parse(localStorage.getItem('db') || 'null') || db;
+    if (!Array.isArray(freshDb.users)) freshDb.users = [];
+    if (
+      freshDb.users.some(
+        (u) => (u.email || '').trim().toLowerCase() === normalizedEmail,
+      )
+    )
       return (msg.textContent = 'Email này đã được đăng ký.');
     const now = new Date().toISOString();
     const u = {
       id: Date.now(),
-      name: email.split('@')[0],
-      email,
+      name: normalizedEmail.split('@')[0],
+      email: normalizedEmail,
       password,
       birth,
       role: chosenRole === 'teacher' ? 'teacher' : 'student',
@@ -58,8 +65,8 @@ page((db, m) => {
         ? { teacherCode: teacherCode.trim() }
         : {}),
     };
-    db.users.push(u);
-    save(db);
+    freshDb.users.push(u);
+    save(freshDb);
     sessionStorage.removeItem('me');
     localStorage.setItem('me', JSON.stringify({ id: u.id, name: u.name, role: u.role }));
     location.href =
