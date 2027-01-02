@@ -2,38 +2,26 @@
 page((db, m) => {
   const u = me();
   if (!u) return location.replace('login.html');
-  if (!cloud) {
-    m.innerHTML = '<p class="bad">Chưa kết nối được máy chủ nên chưa dùng được trò chuyện. Hãy tải lại trang.</p>';
-    return;
-  }
-  let room = 'g', // 'g' chat tổng, 'c:…' kênh lớp, 'd:…' nhắn riêng
-    classes = [],
-    dms = [],
-    people = [];
-  const msgs = {},
-    listening = new Set();
-  const roles = { student: 'Sinh viên', teacher: 'Giảng viên', admin: 'Quản trị' };
-
-  // Ảnh đại diện lấy từ hồ sơ (cùng khoá với trang Hồ sơ), chưa đổi thì là mèo mặc định
-  const photo = (id) => localStorage.getItem('avatar-' + id) || '../img/mascot.jpg';
-  const userAva = (id) => `<img class="ava" alt="" src="${photo(id)}">`;
-  document.body.classList.add('chat-full');
+  const load = () => JSON.parse(localStorage.getItem('db'));
+  const userInfo = (d, id) => {
+    const x = d.users.find((y) => y.id === id);
+    return {
+      name: x?.name || 'Người dùng',
+      role: x?.role === 'teacher' ? 'Giáo viên' : 'Sinh viên',
+    };
+  };
+  let room = null;
 
   // Khung 2 cột: danh sách đoạn chat bên trái, nội dung bên phải
   m.innerHTML = /* HTML */ `<div class="msg">
     <aside class="msg-side">
-      <div class="msg-head">
-        <a class="me-ava" href="profile.html" title="Mở hồ sơ"><img alt="Hồ sơ" src="${photo(u.id)}"></a>
-        <h2>Đoạn chat</h2>
-        <a class="msg-exit" href="${u.role === 'teacher' ? 'teacher' : 'student'}-dashboard.html">✕ Thoát</a>
-      </div>
-      ${u.role === 'teacher' ? '<form id="create"><input name="n" placeholder="Tên lớp mới" required maxlength="60"><button>Tạo</button></form>' : ''}
-      <input id="find" type="search" placeholder="Tìm người để nhắn tin" aria-label="Tìm người để nhắn tin">
-      <div id="found"></div>
+      <h2>Đoạn chat</h2>
+      ${u.role === 'student' ? '<input id="find" type="search" placeholder="Tìm giảng viên theo tên, Gmail"><div id="found"></div>' : ''}
       <div id="rooms"></div>
     </aside>
     <section class="msg-main">
       <h3 id="title"></h3>
+      <div id="members" class="chat-members"></div>
       <div id="log"></div>
       <p id="error" class="bad" role="alert" style="margin: 0 12px" hidden></p>
       <form id="send">
@@ -81,34 +69,46 @@ page((db, m) => {
   };
 
   const draw = () => {
-    const list = mine();
-    if (room[0] === 'c' && !list.some((c) => 'c:' + c.id === room)) room = 'g';
-    const direct = dms.map((d) => ({ key: 'd:' + d.id, last: d.last }));
-    // Cuộc trò chuyện vừa mở, chưa gửi tin nào
-    if (room[0] === 'd' && !direct.some((r) => r.key === room)) direct.unshift({ key: room });
-
-    $('#rooms').innerHTML =
-      item({ key: 'g', title: 'Chat tổng' }) +
-      label('Kênh lớp') +
-      (list.map((c) => item({ key: 'c:' + c.id, title: c.name, peer: c.teacherId })).join('') ||
-        label('Chưa có lớp')) +
-      label('Tin nhắn riêng') +
-      (direct.map((r) => item({ ...r, peer: peerOf(r.key), title: nameOf(peerOf(r.key)) })).join('') ||
-        label('Tìm tên ở ô trên để nhắn'));
-
-    const c = list.find((x) => 'c:' + x.id === room);
+    const d = load(),
+      list = mine(d);
+    if (!list.some((c) => c.id === room)) room = list[0]?.id ?? null;
+    $('#rooms').innerHTML = list
+      .map((c) => {
+        const last = d.messages.filter((x) => x.classId === c.id).pop();
+        return `<button data-room="${c.id ?? ''}" aria-pressed="${c.id === room}">
+          ${avatar(c.name)}
+          <span><b>${esc(c.name)}</b><small>${esc(last?.text || 'Chưa có tin nhắn')}</small></span>
+        </button>`;
+      })
+      .join('');
+    const c = list.find((x) => x.id === room);
+    if (!c) {
+      $('#title').textContent = '';
+      $('#members').textContent = '';
+      $('#log').innerHTML = u.role === 'teacher'
+        ? `<div class="chat-empty"><h2>CHƯA CÓ LỚP HỌC</h2><p>Bạn chưa có lớp học nào. Hãy tạo lớp tại mục Quản lý lớp để mở khóa Trò chuyện.</p><a href="teacher-classes.html">QUẢN LÝ LỚP →</a></div>`
+        : `<div class="chat-empty"><h2>CHƯA THAM GIA LỚP HỌC</h2><p>Bạn chưa tham gia lớp học nào. Hãy tìm giảng viên/lớp để tham gia.</p></div>`;
+      $('#send').hidden = true;
+      return;
+    }
+    $('#send').hidden = false;
     $('#title').textContent = c
-      ? `${c.name} (GV ${nameOf(c.teacherId)}, ${c.studentIds.length} học sinh)`
-      : room[0] === 'd'
-        ? nameOf(peerOf(room))
-        : 'Chat tổng';
+      ? `${c.name} (GV ${userInfo(d, c.teacherId).name}, ${c.studentIds.length} học sinh)`
+      : '';
+    const memberIds = [c.teacherId, ...c.studentIds];
+    $('#members').textContent = memberIds
+      .map((id) => {
+        const info = userInfo(d, id);
+        return `${info.name} · ${info.role}`;
+      })
+      .join(' | ');
     $('#log').innerHTML =
       (msgs[room] || [])
         .map((x) =>
           x.userId === u.id
-            ? `<div class="bubble-row mine"><p class="bubble">${esc(x.text)}</p></div>`
-            : `<div class="bubble-row">${userAva(x.userId)}
-                <div><small>${esc(x.userName)}</small><p class="bubble">${esc(x.text)}</p></div>
+            ? `<div class="bubble-row mine"><div><small>${esc(userInfo(d, x.userId).name)} · ${userInfo(d, x.userId).role}</small><p class="bubble">${esc(x.text)}</p></div></div>`
+            : `<div class="bubble-row">${avatar(userInfo(d, x.userId).name)}
+                <div><small>${esc(userInfo(d, x.userId).name)} · ${userInfo(d, x.userId).role}</small><p class="bubble">${esc(x.text)}</p></div>
               </div>`,
         )
         .join('') || '<p>Chưa có tin nhắn.</p>';
@@ -163,18 +163,15 @@ page((db, m) => {
     );
   };
 
-  $('#find').oninput = search;
-  if ($('#create'))
-    $('#create').onsubmit = (e) => {
-      e.preventDefault();
-      const n = e.target.elements.n.value.trim();
-      if (n && u.role === 'teacher') {
-        const made = cloud.createClass(n); // kênh lớp có ngay khi tạo lớp
-        room = 'c:' + made.id;
-        made.done.catch(fail('Chưa tạo được lớp'));
-        e.target.reset();
-      }
-    };
+  const add = (key, item) => {
+    const d = load(),
+      now = new Date().toISOString(),
+      id = Date.now();
+    d[key].push({ id, ...item, createdAt: now, updatedAt: now });
+    save(d);
+    return id;
+  };
+  if ($('#find')) $('#find').oninput = search;
   $('#send').onsubmit = (e) => {
     e.preventDefault();
     const input = e.target.elements.t,

@@ -21,10 +21,22 @@ page((db, m) => {
   m.querySelector('form').onsubmit = async (e) => {
     e.preventDefault();
     const { email, password, keep } = Object.fromEntries(new FormData(e.target));
-    try {
-      enter(await (await fire()).login(email, password, keep), keep);
-    } catch (err) {
-      msg.textContent = 'Đăng nhập thất bại: ' + (err.code || err.message);
-    }
+    const u = db.users.find(
+      (x) => x.email === email && x.password === password && x.active,
+    );
+    if (!u) return (msg.textContent = 'Sai thông tin hoặc tài khoản bị khóa.');
+    localStorage.removeItem('me');
+    sessionStorage.removeItem('me');
+    const role = u.role === 'GIÁO VIÊN' ? 'teacher' : u.role;
+    (keep ? localStorage : sessionStorage).setItem(
+      'me',
+      JSON.stringify({ id: u.id, name: u.name, role }),
+    );
+    location.href =
+      {
+        student: 'student-problem-list',
+        teacher: 'teacher-dashboard',
+        admin: 'admin-dashboard',
+      }[role] + '.html';
   };
 });

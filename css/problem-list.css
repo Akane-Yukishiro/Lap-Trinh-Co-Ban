@@ -1,8 +1,8 @@
 /* ========== CSS: Danh sách bài tập ========== */
 body.problems {
   padding: 0;
-  background: #f3f7ff;
-  color: #14233b;
+  background: var(--surface-2);
+  color: var(--text);
 }
 body.problems > main {
   max-width: none;
@@ -16,7 +16,7 @@ body.problems > main {
 .hero {
   padding: 48px 16px;
   text-align: center;
-  background: linear-gradient(#dbe8ff, #f3f7ff);
+  background: linear-gradient(var(--surface), var(--surface-2));
 }
 .hero h1 {
   margin: 0 0 8px;
@@ -24,7 +24,7 @@ body.problems > main {
 }
 .hero p {
   margin: 0 0 20px;
-  color: #46557a;
+  color: var(--text-secondary);
 }
 .filters {
   display: flex;
@@ -36,10 +36,10 @@ body.problems > main {
 .filters select {
   margin: 0;
   padding: 10px 14px;
-  border: 1px solid #b8ccf0;
-  border-radius: 8px;
-  background: #fff;
-  color: #14233b;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
 }
 .filters input {
@@ -61,7 +61,7 @@ body.problems > main {
 }
 .vscode p {
   margin: 0 0 14px;
-  color: #46557a;
+  color: var(--text-secondary);
 }
 .vscode iframe {
   display: block;
@@ -69,15 +69,15 @@ body.problems > main {
   max-width: 760px;
   aspect-ratio: 16/9;
   margin: 0 auto;
-  border: 1px solid #b8ccf0;
-  border-radius: 12px;
-  background: #000;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--bg);
 }
 .vscode button {
   margin: 10px 0 0;
   border: 0;
   background: none;
-  color: #1d4ed8;
+  color: var(--accent);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -96,7 +96,7 @@ body.problems > main {
   width: 48px;
   height: 2px;
   margin: 8px auto 0;
-  background: #2563eb;
+  background: var(--accent);
 }
 .grid {
   display: grid;
@@ -109,10 +109,10 @@ body.problems > main {
   flex-direction: column;
   gap: 6px;
   padding: 12px;
-  border: 1px solid #d3e0f7;
-  border-radius: 12px;
-  background: #fff;
-  color: #14233b;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
   text-decoration: none;
   transition:
     transform 0.15s,
@@ -121,17 +121,17 @@ body.problems > main {
 .item:hover,
 .item:focus-visible {
   transform: translateY(-3px);
-  border-color: #2563eb;
+  border-color: var(--accent);
 }
 .thumb {
-  color: #fff;
+  color: var(--text);
   position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 1;
   overflow: hidden;
   padding: 16px;
-  border-radius: 8px;
+  border-radius: 2px;
   text-align: center;
   font-size: 22px;
   font-weight: 800;
@@ -142,29 +142,29 @@ body.problems > main {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: #fff;
-  border: 1px solid #d3e0f7;
-  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
 }
 .t0 {
-  background: linear-gradient(135deg, #6d28d9, #2563eb);
+  background: linear-gradient(135deg, var(--surface), var(--accent));
 }
 .t1 {
-  background: linear-gradient(135deg, #0f766e, #22c55e);
+  background: linear-gradient(135deg, var(--surface), var(--success));
 }
 .t2 {
-  background: linear-gradient(135deg, #9f1239, #f97316);
+  background: linear-gradient(135deg, var(--error), var(--warning));
 }
 .t3 {
-  background: linear-gradient(135deg, #1e3a8a, #06b6d4);
+  background: linear-gradient(135deg, var(--surface), var(--surface));
 }
 .level {
-  color: #1d4ed8;
+  color: var(--accent);
   font-weight: 700;
   font-size: 14px;
 }
 .item small {
-  color: #55627a;
+  color: var(--text-secondary);
 }
 
 /* Các phần xếp cạnh nhau, trải hết chiều ngang */

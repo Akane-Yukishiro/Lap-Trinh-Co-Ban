@@ -14,9 +14,13 @@ const Home = {
           aria-label="${hint}"
         /><button>🔍 Tìm kiếm</button>
       </form>
-      <div class="shortcuts">
-        ${tiles.map(([href, icon, name]) => /* HTML */ `<a href="${href}.html"><em>${icon}</em>${name}</a>`).join('')}
-      </div>
+      ${
+        tiles.length
+          ? /* HTML */ `<div class="shortcuts">
+              ${tiles.map(([href, icon, name]) => /* HTML */ `<a href="${href}.html"><em>${icon}</em>${name}</a>`).join('')}
+            </div>`
+          : ''
+      }
     </section>`,
   section: (title, note, body, href, more) =>
     /* HTML */ `<section class="block">

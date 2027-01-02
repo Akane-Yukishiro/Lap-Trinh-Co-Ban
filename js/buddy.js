@@ -6,14 +6,6 @@
   css.href = '../css/buddy.css';
   document.head.appendChild(css);
 
-  // Avatar trên menu: bấm để mở toàn bộ hồ sơ
-  const a = document.createElement('a');
-  a.className = 'me-ava';
-  a.href = 'profile.html';
-  a.title = 'Mở hồ sơ của ' + u.name;
-  a.innerHTML = `<img alt="Hồ sơ" src="${localStorage.getItem('avatar-' + u.id) || '../img/mascot.jpg'}">`;
-  $('nav .menu')?.prepend(a);
-
   const box = document.createElement('div');
   box.className = 'buddy';
   box.innerHTML = `<div class="buddy-say" role="status" hidden><p></p><div></div></div>
@@ -51,22 +43,16 @@
   const profile = ['.me-ava', 'Bấm ảnh đại diện để xem hồ sơ và đổi avatar.'];
   const STEPS = {
     student: [
-      [link('student-problem-list'), 'Danh sách bài tập: chọn một bài để bắt đầu.'],
-      [link('student-code-editor'), 'Sandbox: viết C++, chạy thử rồi nộp bài.'],
-      [link('student-test-result'), 'Kết quả test: xem điểm và sửa lại nếu cần.'],
-      [link('student-program-quiz'), 'Trắc nghiệm: trả lời đúng để đánh boss.'],
-      [link('chat'), 'Trò chuyện: nhắn với lớp và giảng viên.'],
-      profile,
+      'Meowww~~~~ Chào bạn mới! Mình là mèo dẫn đường của CodeSkill.',
+      '📚 "Danh sách bài tập": chọn một bài để bắt đầu.',
+      '💻 "Sandbox": viết C++, chạy thử rồi nộp bài.',
+      '✅ "Kết quả test": xem điểm và sửa lại nếu cần.',
+      '⚔️ "Trắc nghiệm": trả lời đúng để đánh boss.',
+      'Bấm trạng thái sinh viên trên menu để xem hồ sơ và cài đặt nhé!',
     ],
-    teacher: [
-      [link('teacher-dashboard'), 'Bảng điều khiển của giảng viên.'],
-      [link('teacher-problem-manage'), 'Quản lý bài tập.'],
-      [link('teacher-classes'), 'Quản lý lớp học.'],
-      profile,
-    ],
-    admin: [
-      [link('admin-user-management'), 'Quản lý người dùng.'],
-      [link('admin-problem-config'), 'Cấu hình hệ thống.'],
+    other: [
+      'Meowww~~~~ Chào bạn! Dùng menu phía trên để đến từng chức năng.',
+      'Bấm trạng thái sinh viên trên menu để xem hồ sơ và cài đặt nhé!',
     ],
   };
   const steps = STEPS[u.role] || [profile];

@@ -69,33 +69,14 @@ page((db, m) => {
     ['chat', '💬', 'Trò chuyện'],
   ];
 
-  m.innerHTML = /* HTML */ ` <aside class="side">
-      <h2>Thành tựu <span>${got}/${Ach.LIST.length}</span></h2>
-      <ul>
-        ${Ach.LIST.map(
-          (a) =>
-            /* HTML */ `<li class="${st.got[a.id] ? 'on' : ''}">
-              <em>${st.got[a.id] ? a.icon : '🔒'}</em
-              ><span><b>${a.name}</b><small>${a.how}</small></span>
-            </li>`,
-        ).join('')}
-      </ul>
-      <button id="preview">Xem thử hiệu ứng</button>
-    </aside>
-    <div class="content">
+  m.innerHTML = /* HTML */ ` <div class="content">
       ${Home.hero(
         `Chào ${esc(user.name || 'bạn')}`,
         'Chinh phục <span>C++</span> mỗi ngày',
         'Chọn bài, viết code và leo từng bậc thành tựu.',
         'student-problem-list.html',
         'Tìm bài tập theo tên',
-        [
-          ['student-problem-list', '📚', 'Bài tập'],
-          ['student-code-editor', '💻', 'Sandbox'],
-          ['student-program-quiz', '⚔️', 'Trắc nghiệm'],
-          ['student-test-result', '✅', 'Kết quả'],
-          ['chat', '💬', 'Lớp học'],
-        ],
+        [],
       )}
       ${
         (db.comments || []).some((c) => c.studentId === user.id)
@@ -217,6 +198,5 @@ page((db, m) => {
     (b) => (b.onclick = () => chart(Number(b.dataset.days))),
   );
   chart(0);
-  $('#preview').onclick = Ach.preview;
   Ach.flush();
 });

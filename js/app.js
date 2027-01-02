@@ -3,21 +3,13 @@
 // ===== TIỆN ÍCH: $ chọn phần tử, esc chống chèn HTML, me lấy người đang đăng nhập, save lưu dữ liệu =====
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const me = () => JSON.parse(sessionStorage.getItem('me') || localStorage.getItem('me'));
-let cloud; // chỉ có sau khi tải dữ liệu Firebase thành công
-const save = (db) => {
-  localStorage.setItem('db', JSON.stringify(db));
-  return cloud?.save(db).catch((e) => alert('Chưa lưu được lên máy chủ: ' + e.message));
+const me = () => {
+  const raw = sessionStorage.getItem('me') || localStorage.getItem('me');
+  const value = raw ? JSON.parse(raw) : null;
+  if (value?.role === 'GIÁO VIÊN') value.role = 'teacher';
+  return value;
 };
-const fire = () => import('./firebase.js');
-// Trang chủ của từng vai trò
-const HOME = { student: 'student-problem-list', teacher: 'teacher-dashboard', admin: 'admin-dashboard' };
-function enter(u, keep = true) {
-  localStorage.removeItem('me');
-  sessionStorage.removeItem('me');
-  (keep ? localStorage : sessionStorage).setItem('me', JSON.stringify({ id: u.id, name: u.name, role: u.role }));
-  location.replace(HOME[u.role] + '.html'); // replace: nút Back không quay lại trang đăng nhập
-}
+const save = (db) => localStorage.setItem('db', JSON.stringify(db));
 // ===== DỮ LIỆU: đọc từ LocalStorage, lần đầu (hoặc bản cũ) thì nạp db.json =====
 async function getDB() {
   let db = JSON.parse(localStorage.getItem('db'));
@@ -118,12 +110,157 @@ async function page(render) {
         >`,
     )
     .join('');
-  $('nav').innerHTML = /* HTML */ `<a class="brand" href="${HOME[role] ? HOME[role] + '.html' : 'index.html'}"
-      ><span class="brand-logo">C</span>CodeSkill C++</a
-    >
-    <div class="menu">
-      ${links}${u ? '<button class="btn" id="out">Đăng xuất</button>' : ''}
-    </div>`;
+  const lectureLink = /* HTML */ `<a class="btn lecture-link"
+      href="lectures.html"
+      ${here === 'lectures.html' || here === 'lecture-detail.html' ? ' aria-current="page"' : ''}
+      >Bài giảng</a>`;
+  const navHtml = role === 'student'
+    ? /* HTML */ `
+      <a class="brand" href="index.html"
+        ><span class="brand-logo">C</span>CodeSkill C++</a
+      >
+      <div class="menu">
+        ${lectureLink}
+        <a class="btn" href="student-problem-list.html"
+          ${here === 'student-problem-list.html' ? ' aria-current="page"' : ''}
+          >Danh sách bài tập</a
+        >
+        <a class="btn" href="student-dashboard.html"
+          ${here === 'student-dashboard.html' ? ' aria-current="page"' : ''}
+          >Bảng điều khiển sinh viên</a
+        >
+        <div class="dropdown other-dropdown">
+          <button type="button" class="btn dropdown-toggle${['student-test-result.html', 'student-code-editor.html', 'student-code-explain.html', 'student-program-quiz.html', 'chat.html', 'achievements.html'].includes(here) ? ' is-active' : ''}"
+            data-dropdown-toggle="other-menu" aria-expanded="false"
+            ${['student-test-result.html', 'student-code-editor.html', 'student-code-explain.html', 'student-program-quiz.html', 'chat.html', 'achievements.html'].includes(here) ? ' aria-current="page"' : ''}
+            >Khác ▾</button
+          >
+          <div id="other-menu" class="dropdown-menu" data-dropdown-menu hidden>
+            <a href="student-test-result.html"
+              ${here === 'student-test-result.html' ? ' aria-current="page"' : ''}
+              >Điểm / Kết quả test</a
+            >
+            <a href="student-code-editor.html"
+              ${here === 'student-code-editor.html' ? ' aria-current="page"' : ''}
+              >Sandbox</a
+            >
+            <a href="student-code-explain.html"
+              ${here === 'student-code-explain.html' ? ' aria-current="page"' : ''}
+              >Giải thích code</a
+            >
+            <a href="student-program-quiz.html"
+              ${here === 'student-program-quiz.html' ? ' aria-current="page"' : ''}
+              >Trắc nghiệm</a
+            >
+            <a href="chat.html"
+              ${here === 'chat.html' ? ' aria-current="page"' : ''}
+              >Trò chuyện</a
+            >
+            <a href="achievements.html"
+              ${here === 'achievements.html' ? ' aria-current="page"' : ''}
+              >Thành tựu</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="student-status dropdown">
+        <button type="button" class="student-status-toggle"
+          data-dropdown-toggle="student-status-menu" aria-expanded="false">
+          <span class="student-avatar">
+            <img src="${localStorage.getItem('avatar-' + u.id) || '../img/mascot.jpg'}"
+              alt="Ảnh đại diện ${esc(u.name)}" />
+          </span>
+          <span class="student-status-copy">
+            <strong>${esc(u.name)}</strong>
+            <small>SINH VIÊN</small>
+          </span>
+          <span class="student-status-chevron">▾</span>
+        </button>
+        <div id="student-status-menu" class="dropdown-menu status-menu"
+          data-dropdown-menu hidden>
+          <a href="profile.html"
+            ${here === 'profile.html' ? ' aria-current="page"' : ''}
+            >Hồ sơ cá nhân</a
+          >
+          <a href="settings.html"
+            ${here === 'settings.html' ? ' aria-current="page"' : ''}
+            >Cài đặt</a
+          >
+          <button type="button" id="out" class="dropdown-item logout">Đăng xuất</button>
+        </div>
+      </div>`
+    : role === 'guest'
+      ? /* HTML */ `
+      <a class="brand" href="index.html"
+        ><span class="brand-logo">C</span>CodeSkill C++</a
+      >
+      <div class="menu guest-menu">
+        <a class="btn btn-primary guest-login" href="login.html"
+          ${here === 'login.html' ? ' aria-current="page"' : ''}
+          >Đăng nhập</a
+        >
+        <a class="btn guest-register" href="register.html"
+          ${here === 'register.html' ? ' aria-current="page"' : ''}
+          >Đăng ký</a
+        >
+      </div>`
+      : role === 'teacher'
+        ? /* HTML */ `
+      <a class="brand" href="index.html"
+        ><span class="brand-logo">C</span>CodeSkill C++</a
+      >`
+        : /* HTML */ `
+      <a class="brand" href="index.html"
+        ><span class="brand-logo">C</span>CodeSkill C++</a
+      >
+      <div class="menu">
+        ${links}${u ? '<button type="button" class="btn" id="out">Đăng xuất</button>' : ''}
+      </div>`;
+  $('nav').innerHTML = navHtml;
+  if (role === 'teacher') {
+    const dbNow = JSON.parse(localStorage.getItem('db') || 'null');
+    const hasClass = dbNow?.classes?.some((c) => c.teacherId === u.id);
+    const sidebar = document.createElement('aside');
+    sidebar.className = 'teacher-sidebar';
+    sidebar.innerHTML = /* HTML */ `
+      <div class="teacher-profile">
+        <img src="${localStorage.getItem('avatar-' + u.id) || '../img/mascot.jpg'}"
+          alt="Ảnh đại diện ${esc(u.name)}" />
+        <strong>${esc(u.name)}</strong>
+        <small>GIÁO VIÊN</small>
+      </div>
+      <nav aria-label="Điều hướng giáo viên">
+        <a href="teacher-dashboard.html"
+          ${here === 'teacher-dashboard.html' ? ' aria-current="page"' : ''}
+          >Bảng điều khiển GV</a>
+        <a href="teacher-problem-manage.html"
+          ${here === 'teacher-problem-manage.html' ? ' aria-current="page"' : ''}
+          >Quản lý bài tập</a>
+        <a href="teacher-test-case-build.html"
+          ${here === 'teacher-test-case-build.html' ? ' aria-current="page"' : ''}
+          >Cấu hình bộ test</a>
+        <a href="teacher-grading.html"
+          ${here === 'teacher-grading.html' ? ' aria-current="page"' : ''}
+          >Chấm bài</a>
+        <a href="teacher-analysis.html"
+          ${here === 'teacher-analysis.html' ? ' aria-current="page"' : ''}
+          >Phân tích năng lực</a>
+        <a href="teacher-classes.html"
+          ${here === 'teacher-classes.html' ? ' aria-current="page"' : ''}
+          >Quản lý lớp</a>
+        ${
+          hasClass
+            ? `<a href="chat.html"
+                ${here === 'chat.html' ? ' aria-current="page"' : ''}
+                >Trò chuyện</a>`
+            : `<a class="teacher-chat-disabled" href="chat.html"
+                aria-disabled="true" title="Cần tạo lớp học để sử dụng Trò chuyện"
+                >Trò chuyện</a>`
+        }
+        <button type="button" id="out" class="teacher-logout">Đăng xuất</button>
+      </nav>`;
+    document.body.appendChild(sidebar);
+  }
   if (u)
     $('#out').onclick = async () => {
       await fire().then((fb) => fb.logout()).catch(console.error);
@@ -137,7 +274,7 @@ async function page(render) {
     sc.onload = () => Streak(u.id);
     document.body.appendChild(sc);
   }
-  if (u) {
+  if (u && role !== 'teacher') {
     const sc = document.createElement('script');
     sc.src = '../js/buddy.js';
     document.body.appendChild(sc);

@@ -1,21 +1,22 @@
 /* ========== CSS: Bảng điều khiển ========== */
 body.dash {
   padding: 0;
-  background: #e9ebee;
+  background: var(--surface-2);
 }
 body.dash > header nav {
   max-width: none;
 }
 body.dash > main {
   max-width: none;
+  width: 100%;
+  overflow-x: hidden;
   padding: 0;
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  display: block;
   min-height: calc(100vh - 73px);
 }
 .side {
-  background: #263238;
-  color: #cfd8dc;
+  background: var(--surface);
+  color: var(--text-secondary);
   padding: 12px 0 24px;
 }
 .side nav a {
@@ -27,8 +28,8 @@ body.dash > main {
 }
 .side nav a:hover,
 .side nav a[aria-current] {
-  background: #1b2529;
-  color: #fff;
+  background: var(--surface);
+  color: var(--text);
 }
 .side em,
 .tile em {
@@ -39,7 +40,7 @@ body.dash > main {
   justify-content: space-between;
   font-size: 15px;
   margin: 20px 20px 8px;
-  color: #fff;
+  color: var(--text);
 }
 .side ul {
   list-style: none;
@@ -62,12 +63,12 @@ body.dash > main {
   height: 34px;
   display: grid;
   place-items: center;
-  background: #455a64;
+  background: var(--surface);
   border: 2px solid;
-  border-color: #1b2529 #78909c #78909c #1b2529;
+  border-color: var(--text) var(--border) var(--border) var(--surface);
 }
 .side li.on > em {
-  background: #8b8b8b;
+  background: var(--muted);
 }
 .side li b,
 .side li small {
@@ -79,22 +80,25 @@ body.dash > main {
 }
 .side li small {
   font-size: 11px;
-  color: #90a4ae;
+  color: var(--muted);
 }
 .side button {
   margin: 12px 20px 0;
   background: transparent;
-  color: #fff;
-  border: 1px solid #607d8b;
-  border-radius: 6px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 2px;
   cursor: pointer;
 }
 .content {
+  width: min(100%, 1100px);
+  margin: 0 auto;
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;
   min-width: 0;
+  box-sizing: border-box;
 }
 .hello {
   margin: 0;
@@ -107,22 +111,28 @@ body.dash > main {
   gap: 20px;
 }
 .blue {
-  --c: #1f9fd6;
+  --c: var(--accent);
 }
 .sky {
-  --c: #4bb6d8;
+  --c: var(--accent-soft);
 }
 .yellow {
-  --c: #d99a00;
+  --c: var(--accent-soft);
 }
 .red {
-  --c: #e35d5d;
+  --c: var(--accent-soft);
 }
 .stat {
   background: var(--c);
-  color: #fff;
-  border-radius: 4px;
+  color: var(--text-inverse);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
   padding: 16px;
+}
+.stat.sky,
+.stat.yellow,
+.stat.red {
+  color: var(--text);
 }
 .stat b {
   display: block;
@@ -136,8 +146,8 @@ body.dash > main {
   width: 100%;
   height: 56px;
   margin-top: 8px;
-  fill: #fff;
-  stroke: #fff;
+  fill: var(--text);
+  stroke: var(--text);
 }
 .stat polyline,
 .stat line {
@@ -148,9 +158,9 @@ body.dash > main {
   stroke: none;
 }
 .panel {
-  background: #fff;
-  border: 1px solid #d8deea;
-  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
 }
 .panel > header {
   display: flex;
@@ -169,7 +179,7 @@ body.dash > main {
 .panel p {
   margin: 2px 0;
   font-size: 13px;
-  color: #64748b;
+  color: var(--muted);
 }
 .panel p i {
   display: inline-block;
@@ -178,21 +188,21 @@ body.dash > main {
   margin: 0 4px 0 10px;
 }
 .panel p i.k1 {
-  background: #1f9fd6;
+  background: var(--info);
   margin-left: 0;
 }
 .panel p i.k2 {
-  background: #2f9e68;
+  background: var(--success);
 }
 .range button {
   margin: 0;
-  border: 1px solid #d8deea;
-  background: #fff;
+  border: 1px solid var(--border);
+  background: var(--surface);
   cursor: pointer;
 }
 .range button[aria-pressed='true'] {
-  background: #263238;
-  color: #fff;
+  background: var(--surface);
+  color: var(--text);
 }
 #chart {
   padding: 0 12px;
@@ -203,24 +213,24 @@ body.dash > main {
   height: auto;
 }
 #chart line {
-  stroke: #e5e7eb;
+  stroke: var(--border);
 }
 #chart text {
   font-size: 12px;
-  fill: #64748b;
+  fill: var(--muted);
 }
 #chart polyline {
   fill: none;
   stroke-width: 2.5;
 }
 #chart .k1 {
-  stroke: #1f9fd6;
+  stroke: var(--info);
 }
 #chart .k2 {
-  stroke: #2f9e68;
+  stroke: var(--success);
 }
 #chart circle {
-  fill: #fff;
+  fill: var(--text);
   stroke-width: 2.5;
 }
 .empty {
@@ -232,39 +242,39 @@ body.dash > main {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
   padding: 16px 20px;
-  background: #f3f4f6;
+  background: var(--surface-2);
   text-align: center;
 }
 .meters span {
   display: block;
   font-size: 12px;
-  color: #64748b;
+  color: var(--muted);
 }
 .meters i {
   display: block;
   height: 4px;
-  background: #dde1e7;
+  background: var(--surface-2);
   margin-top: 6px;
 }
 .meters u {
   display: block;
   height: 100%;
-  background: #1f9fd6;
+  background: var(--info);
 }
 .tile {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #fff;
+  background: var(--surface);
   text-align: center;
   text-decoration: none;
-  color: #14233b;
-  border-radius: 4px;
+  color: var(--text);
+  border-radius: 2px;
   overflow: hidden;
 }
 .tile strong {
   grid-column: 1/-1;
   background: var(--c);
-  color: #fff;
+  color: var(--text-inverse);
   padding: 18px 8px;
   font-size: 17px;
 }
@@ -275,12 +285,27 @@ body.dash > main {
 .tile span {
   padding: 10px;
   font-size: 12px;
-  color: #64748b;
+  color: var(--muted);
+}
+
+.tile.blue strong,
+.tile.sky strong,
+.tile.yellow strong,
+.tile.red strong {
+  color: var(--text-inverse);
+}
+
+.tile.sky strong,
+.tile.yellow strong,
+.tile.red strong {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
 }
 .tile b {
   display: block;
   font-size: 18px;
-  color: #14233b;
+  color: var(--text);
 }
 @media (max-width: 1100px) {
   .stats,
@@ -291,8 +316,7 @@ body.dash > main {
 }
 @media (max-width: 750px) {
   body.dash > main {
-    display: flex;
-    flex-direction: column;
+    display: block;
   }
   .content {
     order: -1;
